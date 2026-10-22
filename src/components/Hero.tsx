@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { ArrowDownRight, ArrowUpRight, FileDown, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Expand, FileDown, MapPin, X } from "lucide-react";
 import { profile, targetRoles } from "@/data/profile";
-import { scrollToId } from "@/lib/useLenis";
+import { lockScroll, scrollToId } from "@/lib/useLenis";
 import { ease, GitHubIcon, LinkedInIcon, Magnetic } from "./ui";
 import photo from "@/assets/profile-photo-enhanced.png";
 
@@ -59,43 +60,108 @@ function RoleTicker() {
   );
 }
 
+const morph = { type: "spring", stiffness: 260, damping: 32, mass: 0.9 } as const;
+// Underdamped spring: overshoots and settles like a drop finding its place.
+const drop = { type: "spring", stiffness: 150, damping: 13, mass: 1.1 } as const;
+
+/**
+ * Small pill portrait inline with the name. On first load it appears full size,
+ * then shrinks into the pill with a sticky water-drop wobble. Click to expand again.
+ */
 function Portrait({ show }: { show: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.18]);
+  const [open, setOpen] = useState(false);
+  const [intro, setIntro] = useState<"pending" | "big" | "done">(() =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? "done" : "pending",
+  );
+  const [landed, setLanded] = useState(0);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  const started = useRef(intro !== "pending");
+  useEffect(() => {
+    if (!show || started.current) return;
+    started.current = true;
+    setIntro("big");
+    setTimeout(() => { setIntro("done"); setLanded(1); }, 1500);
+  }, [show]);
+
+  useEffect(() => {
+    if (!open) return;
+    lockScroll(true);
+    closeBtn.current?.focus();
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", key);
+    return () => {
+      lockScroll(false);
+      window.removeEventListener("keydown", key);
+      trigger.current?.focus();
+    };
+  }, [open]);
+
+  const big = open || intro === "big";
+  const t = intro === "big" || landed ? drop : morph;
+
   return (
-    <motion.figure
-      ref={ref}
-      className="relative w-full max-w-[150px] md:mx-auto md:max-w-[440px]"
-      initial={{ opacity: 0, y: 40, clipPath: "inset(100% 0 0 0 round 28px)" }}
-      animate={show ? { opacity: 1, y: 0, clipPath: "inset(0% 0 0 0 round 28px)" } : {}}
-      transition={{ duration: 1.4, ease, delay: 0.25 }}
-      style={{ y }}
-    >
-      <div className="absolute -inset-6 rounded-[40px] bg-signal/10 blur-3xl" aria-hidden />
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-white/10 bg-ink-2">
-        <motion.img
-          src={photo}
-          alt="Portrait of Adeola Daniel-Oriazowan"
-          className="size-full object-cover object-[50%_20%]"
-          style={{ scale: imgScale }}
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" aria-hidden />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/70 to-transparent" aria-hidden />
-        <figcaption className="absolute inset-x-4 bottom-4 hidden md:flex items-center justify-between rounded-2xl border border-white/10 bg-ink/70 px-4 py-3 backdrop-blur-xl">
-          <div>
-            <div className="text-sm font-medium text-paper">Lead DevOps Engineer</div>
-            <div className="font-mono text-xs text-fog">CapitalSage Holdings</div>
-          </div>
-          <span className="flex items-center gap-2 font-mono text-xs text-signal">
-            <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-signal" /></span>
-            Ready
-          </span>
-        </figcaption>
-      </div>
-    </motion.figure>
+    <>
+      <motion.button
+        ref={trigger}
+        onClick={() => setOpen(true)}
+        aria-label="View portrait of Adeola"
+        aria-haspopup="dialog"
+        className="group relative ml-[0.12em] inline-block h-[0.62em] w-[1.05em] translate-y-[-0.06em] align-middle"
+        key={landed}
+        animate={landed ? { scaleX: [1, 1.18, 0.92, 1.04, 1], scaleY: [1, 0.84, 1.1, 0.97, 1] } : {}}
+        transition={{ duration: 0.9, ease: "easeOut", delay: 0.35 }}
+        onAnimationComplete={() => landed && setLanded(0)}
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.96 }}
+      >
+        {!big && (
+          <motion.span layoutId="portrait" transition={t} className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-white/15" style={{ borderRadius: 999 }}>
+            <motion.img layoutId="portrait-img" transition={t} src={photo} alt="" className="absolute top-[-6%] left-[-46%] h-[195%] w-[195%] max-w-none object-cover" />
+          </motion.span>
+        )}
+        <span className="pointer-events-none absolute -right-1 -bottom-1 flex size-[0.22em] min-h-5 min-w-5 items-center justify-center rounded-full bg-signal text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <Expand className="size-3" />
+        </span>
+      </motion.button>
+
+      {createPortal(<AnimatePresence>
+        {big && (
+          <motion.div
+            className={`fixed inset-0 z-[120] flex items-center justify-center p-4 ${open ? "" : "pointer-events-none"}`}
+            role={open ? "dialog" : undefined} aria-modal={open || undefined} aria-label={open ? "Portrait of Adeola Daniel-Oriazowan" : undefined} aria-hidden={!open || undefined}
+          >
+            <motion.div className={`absolute inset-0 ${open ? "bg-ink/80 backdrop-blur-xl" : "bg-ink/40"}`} onClick={() => setOpen(false)}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }} />
+            <motion.div layoutId="portrait" transition={t}
+              initial={intro === "big" ? { opacity: 0, scale: 0.85, filter: "blur(12px)" } : false}
+              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              className="relative aspect-[4/5] w-[min(88vw,440px,calc(82svh*0.8))] overflow-hidden [container-type:inline-size] border border-white/10 shadow-2xl shadow-black" style={{ borderRadius: 28 }}>
+              <motion.img layoutId="portrait-img" transition={t} src={photo} alt="Portrait of Adeola Daniel-Oriazowan" className="size-full object-cover object-[50%_22%]" />
+              {open && <>
+              <motion.div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ delay: 0.2 }} />
+              <motion.div className="absolute inset-x-5 bottom-5"
+                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8, transition: { duration: 0.15 } }} transition={{ duration: 0.6, ease, delay: 0.25 }}>
+                <div className="text-[clamp(14px,6cqi,26px)] leading-tight font-medium tracking-tight">{profile.name}</div>
+                <div className="mt-1 text-[clamp(11px,3.4cqi,14px)] text-paper/80">Lead DevOps Engineer · CapitalSage Holdings</div>
+                <div className="mt-[4cqi] flex flex-wrap gap-2 text-[clamp(11px,3.3cqi,14px)]">
+                  <a href={profile.resumePdf} download className="rounded-full bg-signal px-[4cqi] py-[2cqi] font-medium whitespace-nowrap text-ink">Resume</a>
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/50 px-[4cqi] py-[2cqi] whitespace-nowrap backdrop-blur"><LinkedInIcon /> LinkedIn</a>
+                </div>
+              </motion.div>
+              <motion.button ref={closeBtn} onClick={() => setOpen(false)} aria-label="Close portrait"
+                className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full border border-white/20 bg-ink/60 backdrop-blur"
+                initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.15 } }} transition={{ delay: 0.3 }}>
+                <X className="size-4" />
+              </motion.button>
+              </>}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>, document.body)}
+    </>
   );
 }
 
@@ -112,9 +178,8 @@ export default function Hero({ ready }: { ready: boolean }) {
     <section id="top" ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden px-4 pt-24 pb-8 md:px-10">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
 
-      {/* Globe sits behind the portrait as a backdrop */}
       <motion.div
-        className="pointer-events-none absolute top-[6%] right-[-35%] size-[130vw] md:top-[-8%] md:right-[-14%] md:size-[min(90vw,1100px)]"
+        className="pointer-events-none absolute top-[4%] right-[-45%] size-[130vw] md:top-[-6%] md:right-[-12%] md:size-[min(82vw,1050px)]"
         style={{ y: globeY, opacity: fade }}
         initial={{ opacity: 0 }}
         animate={show ? { opacity: 1 } : {}}
@@ -128,8 +193,8 @@ export default function Hero({ ready }: { ready: boolean }) {
         )}
       </motion.div>
 
-      <motion.div style={{ y: textY, opacity: fade }} className="relative z-10 mx-auto grid w-full max-w-[1600px] flex-1 items-center gap-6 md:grid-cols-12 md:gap-10">
-        <div className="order-2 md:order-1 md:col-span-7">
+      <motion.div style={{ y: textY, opacity: fade }} className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 items-center">
+        <div className="max-w-[920px]">
           <motion.div
             className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-paper/80"
             initial={{ opacity: 0, y: 16 }} animate={show ? { opacity: 1, y: 0 } : {}} transition={{ duration: 1, ease, delay: 0.2 }}
@@ -141,8 +206,9 @@ export default function Hero({ ready }: { ready: boolean }) {
           </motion.div>
 
           <h1 className="sr-only">{profile.name}, {profile.title}</h1>
-          <div className="text-[13vw] leading-[0.88] font-medium tracking-[-0.045em] md:text-[7.2vw]" aria-hidden>
+          <div className="text-[13vw] leading-[0.88] font-medium tracking-[-0.045em] md:text-[7.2vw]">
             <Letters text={profile.firstName} delay={0.3} show={show} />
+            <Portrait show={show} />
             <br />
             <span className="text-paper/45"><Letters text={profile.lastName} delay={0.45} show={show} /></span>
           </div>
@@ -169,10 +235,6 @@ export default function Hero({ ready }: { ready: boolean }) {
             <Magnetic href={profile.linkedin} className="rounded-full border border-white/15 bg-ink/60 p-3.5 backdrop-blur-xl hover:border-paper/40" label="LinkedIn profile"><LinkedInIcon /></Magnetic>
             <Magnetic href={profile.github} className="rounded-full border border-white/15 bg-ink/60 p-3.5 backdrop-blur-xl hover:border-paper/40" label="GitHub profile"><GitHubIcon /></Magnetic>
           </motion.div>
-        </div>
-
-        <div className="order-1 md:order-2 md:col-span-5">
-          <Portrait show={show} />
         </div>
       </motion.div>
 

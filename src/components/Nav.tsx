@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
-import { scrollToId } from "@/lib/useLenis";
+import { lockScroll, scrollToId } from "@/lib/useLenis";
 import { ease } from "./ui";
 
 const links = [
@@ -29,9 +29,21 @@ export default function Nav() {
   const w = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const [open, setOpen] = useState(false);
 
+  const [active, setActive] = useState("");
+
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) { lockScroll(true); return () => lockScroll(false); }
   }, [open]);
+
+  // Highlight the section currently in the middle of the viewport.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    ["top", ...links.map(([id]) => id)].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
 
   const go = (id: string) => {
     setOpen(false);
@@ -45,10 +57,12 @@ export default function Nav() {
         <button onClick={() => go("top")} className="font-mono text-sm tracking-widest text-paper" aria-label="Back to top">
           ADO<span className="text-signal">/</span>OPS
         </button>
-        <div className="hidden items-center gap-1 rounded-full border border-line bg-ink/60 p-1 backdrop-blur-xl md:flex">
+        <div className="isolate hidden items-center gap-1 rounded-full border border-line bg-ink/60 p-1 backdrop-blur-xl md:flex">
           {links.map(([id, label]) => (
-            <button key={id} onClick={() => go(id)} className="rounded-full px-4 py-1.5 text-sm text-fog transition-colors hover:bg-white/5 hover:text-paper">
-              {label}
+            <button key={id} onClick={() => go(id)} aria-current={active === id ? "true" : undefined}
+              className={`relative rounded-full px-4 py-1.5 text-sm transition-colors ${active === id ? "text-ink" : "text-fog hover:text-paper"}`}>
+              {active === id && <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-paper" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+              <span className="relative">{label}</span>
             </button>
           ))}
         </div>

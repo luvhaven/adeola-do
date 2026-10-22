@@ -16,6 +16,7 @@ import Incident from "@/components/Incident";
 import Stack from "@/components/Stack";
 import Credentials from "@/components/Credentials";
 import Contact from "@/components/Contact";
+import HireDock from "@/components/HireDock";
 
 export default function App() {
   const [booted, setBooted] = useState(hasBooted);
@@ -29,6 +30,7 @@ export default function App() {
       <Cursor />
       <Nav />
       <CommandPalette />
+      <HireDock />
       <main>
         <Hero ready={booted} />
         <Marquee />
