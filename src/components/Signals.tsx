@@ -1,17 +1,34 @@
 import { useEffect, useRef } from "react";
-import { animate, motion, useInView } from "motion/react";
+import { motion } from "motion/react";
 import { signals } from "@/data/profile";
 import { ease } from "./ui";
 
+// Counts up once in view. Renders the real value by default so it can never get stuck at 0.
 function Count({ to, suffix }: { to: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-20%" });
+  const final = `${to}${suffix}`;
   useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, { duration: 2, ease, onUpdate: (v) => (ref.current!.textContent = Math.round(v) + suffix) });
-    return () => c.stop();
-  }, [inView, to, suffix]);
-  return <span ref={ref}>0{suffix}</span>;
+    const el = ref.current!;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let done = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1600);
+        el.textContent = `${Math.round(to * (1 - Math.pow(1 - p, 4)))}${suffix}`;
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      // rAF can be throttled; always land on the real value.
+      done = window.setTimeout(() => { cancelAnimationFrame(raf); el.textContent = final; }, 1800);
+    }, { threshold: 0.5 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); clearTimeout(done); el.textContent = final; };
+  }, [to, suffix, final]);
+  return <span ref={ref}>{final}</span>;
 }
 
 export default function Signals() {

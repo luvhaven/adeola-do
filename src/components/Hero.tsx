@@ -6,6 +6,7 @@ import { profile, targetRoles } from "@/data/profile";
 import { lockScroll, scrollToId } from "@/lib/useLenis";
 import { ease, GitHubIcon, LinkedInIcon, Magnetic } from "./ui";
 import photo from "@/assets/profile-photo-enhanced.png";
+import face from "@/assets/portrait-face.jpg";
 
 const Globe = lazy(() => import("./Globe"));
 
@@ -118,7 +119,7 @@ function Portrait({ show }: { show: boolean }) {
       >
         {!big && (
           <motion.span layoutId="portrait" transition={t} className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-white/15" style={{ borderRadius: 999 }}>
-            <motion.img layoutId="portrait-img" transition={t} src={photo} alt="" className="absolute top-[-6%] left-[-46%] h-[195%] w-[195%] max-w-none object-cover" />
+            <motion.img layout transition={t} src={face} alt="" className="size-full object-cover object-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
           </motion.span>
         )}
         <span className="pointer-events-none absolute -right-1 -bottom-1 flex size-[0.22em] min-h-5 min-w-5 items-center justify-center rounded-full bg-signal text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -138,7 +139,7 @@ function Portrait({ show }: { show: boolean }) {
               initial={intro === "big" ? { opacity: 0, scale: 0.85, filter: "blur(12px)" } : false}
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
               className="relative aspect-[4/5] w-[min(88vw,440px,calc(82svh*0.8))] overflow-hidden [container-type:inline-size] border border-white/10 shadow-2xl shadow-black" style={{ borderRadius: 28 }}>
-              <motion.img layoutId="portrait-img" transition={t} src={photo} alt="Portrait of Adeola Daniel-Oriazowan" className="size-full object-cover object-[50%_22%]" />
+              <motion.img layout transition={t} initial={{ opacity: 0 }} animate={{ opacity: 1 }} src={photo} alt="Portrait of Adeola Daniel-Oriazowan" className="size-full object-cover object-[50%_22%]" />
               {open && <>
               <motion.div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ delay: 0.2 }} />
