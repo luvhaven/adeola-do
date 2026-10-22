@@ -222,7 +222,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               Hire me as your <RoleTicker />
             </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-fog md:text-[17px]">
-              {profile.tagline} Kubernetes, Terraform, AWS &amp; GCP, GitOps, observability and incident response — for fintech and production systems across four countries.
+              {profile.tagline} Kubernetes, Terraform, AWS &amp; GCP, GitOps, observability and incident response for fintech and production systems across four countries.
             </p>
           </motion.div>
 

@@ -43,7 +43,7 @@ export default function Experience() {
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="sticky top-28">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-fog">v{experience.length - active}.0 — {active === 0 ? "current" : "shipped"}</div>
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-fog">v{experience.length - active}.0 · {active === 0 ? "current" : "shipped"}</div>
             <div className="relative mt-4 h-[0.9em] overflow-hidden text-[28vw] leading-[0.9] font-light tracking-tighter md:text-[11vw]">
               <AnimatePresence mode="popLayout">
                 <motion.div key={r.start} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }} transition={{ duration: 0.8, ease }}>

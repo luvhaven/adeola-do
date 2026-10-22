@@ -48,7 +48,7 @@ function Resume() {
         <h2>Professional experience</h2>
         {experience.map((r) => (
           <div className="role" key={r.company}>
-            <div className="rh"><span>{r.role} — {r.company}</span><span>{r.period}</span></div>
+            <div className="rh"><span>{r.role}, {r.company}</span><span>{r.period}</span></div>
             <div className="rs">{r.scope}</div>
             <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
             <div className="tech"><b>Environment:</b> {r.stack.join(", ")}</div>
@@ -61,12 +61,12 @@ function Resume() {
         <h2>Certifications &amp; training</h2>
         <ul>
           {certifications.map((c) => (
-            <li key={c.name}>{c.name} — {c.issuer}, {c.year}{c.status === "progress" ? " (in progress)" : ""}</li>
+            <li key={c.name}>{c.name}, {c.issuer}, {c.year}{c.status === "progress" ? " (in progress)" : ""}</li>
           ))}
         </ul>
 
         <h2>Education</h2>
-        <ul>{profile.education.map((e) => <li key={e.degree}><b>{e.degree}</b> — {e.institution}, {e.period}</li>)}</ul>
+        <ul>{profile.education.map((e) => <li key={e.degree}><b>{e.degree}</b>, {e.institution}, {e.period}</li>)}</ul>
       </div>
     </>
   );

@@ -1,5 +1,5 @@
 // Single source of truth for the portfolio and the printable resume (/resume.html).
-// Every claim here should be defensible in an interview — no invented metrics.
+// Every claim here should be defensible in an interview; no invented metrics.
 
 export const profile = {
   name: "Adeola Daniel-Oriazowan",
@@ -19,13 +19,13 @@ export const profile = {
   resumePdf: "/Adeola_Daniel-Oriazowan-RESUME.pdf",
   summary: [
     "Senior DevOps & Platform Engineer focused on building, automating, securing and operating reliable cloud infrastructure for production applications, distributed systems and fintech platforms.",
-    "My work spans the full infrastructure lifecycle — provisioning with Infrastructure as Code, Kubernetes platforms, CI/CD and GitOps delivery, observability, production troubleshooting, incident resolution and infrastructure security.",
+    "My work spans the full infrastructure lifecycle: provisioning with Infrastructure as Code, Kubernetes platforms, CI/CD and GitOps delivery, observability, production troubleshooting, incident resolution and infrastructure security.",
     "Today I run cloud infrastructure and platform operations across the CapitalSage ecosystem on AWS, GCP, DigitalOcean and Akamai Cloud, supporting business-critical applications for multiple subsidiaries.",
   ],
   education: [
     {
       degree: "M.Sc. Information Security",
-      institution: "Postgraduate study — incoming",
+      institution: "Postgraduate study, incoming",
       period: "Starting Jan 2027",
       note: "Deepening a practical cloud & production background into security engineering.",
     },
@@ -59,7 +59,7 @@ export type Capability = { key: string; title: string; body: string; tags: strin
 export const capabilities: Capability[] = [
   { key: "platform", title: "Cloud & Platform Engineering", body: "Designing, deploying and maintaining scalable cloud infrastructure and Kubernetes-based platforms.", tags: ["Kubernetes", "Helm", "Rancher", "GKE · EKS · AKS"] },
   { key: "iac", title: "Infrastructure as Code", body: "Terraform and automation for consistent, repeatable, reviewable infrastructure.", tags: ["Terraform", "Ansible", "CloudFormation"] },
-  { key: "gitops", title: "CI/CD & GitOps", body: "Automated delivery with GitHub Actions and Argo CD — safer, more reliable, auditable releases.", tags: ["GitHub Actions", "Argo CD", "GitOps"] },
+  { key: "gitops", title: "CI/CD & GitOps", body: "Automated delivery with GitHub Actions and Argo CD for safer, more reliable, auditable releases.", tags: ["GitHub Actions", "Argo CD", "GitOps"] },
   { key: "sre", title: "Site Reliability Engineering", body: "Service-health monitoring, observability, production troubleshooting and incident response that strengthens availability.", tags: ["Observability", "New Relic", "CloudWatch", "Prometheus"] },
   { key: "ops", title: "Production Operations", body: "Deployment coordination, incident investigation, root-cause analysis, change management and service recovery.", tags: ["RCA", "Change Mgmt", "Runbooks"] },
   { key: "sec", title: "Cloud Security & DevSecOps", body: "Least-privilege access, secrets management and security built into cloud and deployment workflows.", tags: ["IAM", "Secrets", "Trivy", "SonarQube"] },
@@ -84,11 +84,11 @@ export const experience: Role[] = [
     role: "Lead DevOps Engineer",
     period: "May 2025 – Present",
     start: "2025",
-    location: "Lagos · Hybrid",
+    location: "North America · Africa · Europe · Asia",
     scope: "Cloud infrastructure, DevOps automation, platform operations and production reliability across multiple businesses in the CapitalSage ecosystem.",
     points: [
       "Design, deploy and maintain cloud infrastructure across AWS, GCP, DigitalOcean and Akamai Cloud for fintech and other business-critical applications.",
-      "Build and operate Kubernetes platforms on GCP with Helm and Rancher — containerised workloads, resource management, deployment reliability and service availability.",
+      "Build and operate Kubernetes platforms on GCP with Helm and Rancher, covering containerised workloads, resource management, deployment reliability and service availability.",
       "Run CI/CD with GitHub Actions and GitOps delivery with Argo CD for consistent, controlled releases.",
       "Provision and manage infrastructure with Terraform for repeatable, maintainable environments.",
       "Support production through monitoring (New Relic, CloudWatch), troubleshooting, incident investigation and coordinated service recovery.",
@@ -172,7 +172,7 @@ export const certifications = [
   { name: "AWS Cloud DevOps Engineer Nanodegree", issuer: "Udacity", year: "2023", status: "earned" as const },
   { name: "Microsoft Security, Compliance & Identity Fundamentals", issuer: "Microsoft", year: "2022", status: "earned" as const },
   { name: "Microsoft Teams Administrator Associate", issuer: "Microsoft", year: "2022", status: "earned" as const },
-  { name: "AWS SysOps Administrator — Associate track", issuer: "Udemy", year: "2025", status: "training" as const },
-  { name: "AWS Certified Solutions Architect — Associate", issuer: "AWS", year: "In progress", status: "progress" as const },
+  { name: "AWS SysOps Administrator Associate track", issuer: "Udemy", year: "2025", status: "training" as const },
+  { name: "AWS Certified Solutions Architect Associate", issuer: "AWS", year: "In progress", status: "progress" as const },
   { name: "Microsoft Certified: DevOps Engineer Expert", issuer: "Microsoft", year: "In progress", status: "progress" as const },
 ];

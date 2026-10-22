@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { RevealText, SectionLabel } from "./ui";
 
-// A scripted, synthetic incident — shows the diagnostic method, not employer systems.
+// A scripted, synthetic incident: shows the diagnostic method, not employer systems.
 type Step = { cmd: string; out: string[]; note: string; health: number };
 
 const steps: Step[] = [
@@ -16,7 +16,7 @@ const steps: Step[] = [
   {
     cmd: "kubectl describe pod payments-api-7d9f8c-x2kq -n payments | tail -4",
     out: ["Last State:  Terminated  Reason: Error  Exit Code: 1", "Events:", "  Warning  BackOff  kubelet  Back-off restarting failed container", "  Normal   Pulled   kubelet  Image already present (tag v2.14.0)"],
-    note: "Not OOM, not an image pull. The process starts and exits — look at the application logs.",
+    note: "Not OOM, not an image pull. The process starts and exits, so look at the application logs.",
     health: 22,
   },
   {

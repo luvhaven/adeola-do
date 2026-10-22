@@ -29,7 +29,7 @@ export default function Contact() {
 
         <div className="mt-16 grid gap-10 md:grid-cols-12 md:items-end">
           <p className="max-w-xl text-lg text-fog md:col-span-6">
-            Open to Senior DevOps, Platform, SRE, Cloud Infrastructure and DevSecOps roles — remote or international. Based in Lagos (UTC+1), comfortable overlapping with EMEA and US-East teams.
+            Open to Senior DevOps, Platform, SRE, Cloud Infrastructure and DevSecOps roles, remote or international. Based in Lagos (UTC+1), comfortable overlapping with EMEA and US-East teams.
           </p>
           <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
             <Magnetic href={`mailto:${profile.email}?subject=Opportunity%20for%20Adeola`} className="group rounded-full bg-signal px-7 py-4 font-medium text-ink">
