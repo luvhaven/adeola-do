@@ -1,145 +1,58 @@
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Mail, Calendar, Download, Github, Linkedin } from "lucide-react";
-import { contactData } from "@/data/resumeData";
-import { motion } from "framer-motion";
-import { containerVariants, cardVariants, iconVariants, textVariants } from "@/utils/animations";
+import { useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowUpRight, Check, Copy, FileDown } from "lucide-react";
+import { useRef } from "react";
+import { profile } from "@/data/profile";
+import { GitHubIcon, LinkedInIcon, Magnetic, SectionLabel } from "./ui";
 
-const Contact = () => {
-  const contactInfo = {
-    heading: "Let's Build Together",
-    subheading: "Interested in cloud infrastructure solutions or DevOps consulting?",
-    email: contactData.email,
-    linkedin_url: contactData.linkedin,
-    github_url: contactData.github,
+export default function Contact() {
+  const ref = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], ["20%", "0%"]);
+
+  const copy = () => {
+    navigator.clipboard.writeText(profile.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <section className="py-20 md:py-32 bg-background" id="contact">
-      <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto">
-          {/* Section header */}
-          <motion.div
-            className="text-center mb-16"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={textVariants}
-          >
-            <h2 className="mb-4">{contactInfo.heading}</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              {contactInfo.subheading}
-            </p>
-          </motion.div>
+    <section id="contact" ref={ref} className="relative overflow-hidden border-t border-line px-4 pt-32 pb-10 md:px-10">
+      <div className="pointer-events-none absolute -bottom-60 left-1/2 size-[1000px] -translate-x-1/2 rounded-full bg-signal/10 blur-[180px]" />
+      <div className="relative mx-auto max-w-[1600px]">
+        <SectionLabel index="08">Let's talk</SectionLabel>
+        <motion.h2 style={{ scale, y }} className="origin-left text-[16vw] leading-[0.85] font-medium tracking-[-0.05em] md:text-[11vw]">
+          Hiring for <br /><span className="text-gradient font-serif font-normal italic">reliability?</span>
+        </motion.h2>
 
-          {/* Contact cards */}
-          <motion.div
-            className="grid md:grid-cols-3 gap-6 mb-12"
-            variants={containerVariants}
-            animate="visible"
-          >
-            {[
-              {
-                icon: Mail,
-                title: "Email",
-                content: contactInfo.email,
-                href: `mailto:${contactInfo.email}`
-              },
-              {
-                icon: Linkedin,
-                title: "LinkedIn",
-                content: "Connect on LinkedIn",
-                href: contactInfo.linkedin_url,
-                target: "_blank"
-              },
-              {
-                icon: Github,
-                title: "GitHub",
-                content: "View repositories",
-                href: contactInfo.github_url,
-                target: "_blank"
-              }
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                custom={index}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                whileHover="hover"
-              >
-                <Card className="p-6 glass-card hover-lift group text-center card-shine h-full">
-                  <motion.div
-                    className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors"
-                    variants={iconVariants}
-                  >
-                    <item.icon className="h-6 w-6 text-accent" />
-                  </motion.div>
-                  <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                  <a
-                    href={item.href}
-                    target={item.target}
-                    rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    {item.content}
-                  </a>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Primary CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <Card className="p-8 md:p-12 glass-card card-shine">
-              <div className="text-center space-y-6">
-                <h3 className="text-2xl md:text-3xl">Ready to discuss your infrastructure needs?</h3>
-                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                  Whether you need a technical review, want to discuss a consulting engagement,
-                  or explore full-time opportunities, I'm here to help.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                  <Button
-                    size="lg"
-                    className="bg-accent hover:bg-accent-glow text-accent-foreground font-semibold hover-glow group active:scale-95 transition-transform"
-                    onClick={() => window.location.href = `mailto:${contactInfo.email}?subject=Technical Review Request`}
-                  >
-                    <Calendar className="mr-2 h-5 w-5" />
-                    Schedule Technical Review
-                  </Button>
-
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-accent/50 hover:bg-accent/10 hover:border-accent text-foreground font-semibold group active:scale-95 transition-transform"
-                    onClick={() => window.open('/Adeola_Daniel-Oriazowan-RESUME.pdf', '_blank')}
-                  >
-                    <Download className="mr-2 h-5 w-5" />
-                    Download Resume
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
-
-          {/* Footer note */}
-          <div className="text-center mt-12 text-sm text-muted-foreground">
-            <p>
-              {contactData.availability} •
-              Based in {contactData.location}
-            </p>
+        <div className="mt-16 grid gap-10 md:grid-cols-12 md:items-end">
+          <p className="max-w-xl text-lg text-fog md:col-span-6">
+            Open to Senior DevOps, Platform, SRE, Cloud Infrastructure and DevSecOps roles — remote or international. Based in Lagos (UTC+1), comfortable overlapping with EMEA and US-East teams.
+          </p>
+          <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
+            <Magnetic href={`mailto:${profile.email}?subject=Opportunity%20for%20Adeola`} className="group rounded-full bg-signal px-7 py-4 font-medium text-ink">
+              Email Adeola <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
+            </Magnetic>
+            <Magnetic onClick={copy} className="rounded-full border border-line px-7 py-4 hover:border-paper/40">
+              {copied ? <Check className="size-4 text-signal" /> : <Copy className="size-4" />} {copied ? "Copied" : profile.email}
+            </Magnetic>
           </div>
+        </div>
+
+        <div className="mt-24 grid gap-6 border-t border-line pt-8 text-sm md:grid-cols-4">
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-fog hover:text-paper"><LinkedInIcon /> LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-fog hover:text-paper"><GitHubIcon /> GitHub</a>
+          <a href={profile.resumePdf} download className="flex items-center gap-3 text-fog hover:text-paper"><FileDown className="size-4" /> Resume PDF</a>
+          <a href="/resume.html" target="_blank" className="flex items-center gap-3 text-fog hover:text-paper"><ArrowUpRight className="size-4" /> Web resume</a>
+        </div>
+        <div className="mt-10 flex flex-wrap justify-between gap-4 font-mono text-[11px] text-fog">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>Press ⌘K / Ctrl+K anywhere</span>
+          <span>Built with React 19 · Three.js · Motion · Tailwind v4</span>
         </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

@@ -1,117 +1,70 @@
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Briefcase, MapPin, Calendar } from "lucide-react";
-import { experienceData } from "@/data/resumeData";
-import { motion } from "framer-motion";
-import { containerVariants, cardVariants, textVariants } from "@/utils/animations";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { experience, type Role } from "@/data/profile";
+import { ease, SectionLabel } from "./ui";
 
-const Experience = () => {
-    return (
-        <section id="experience" className="py-20 md:py-32 bg-background">
-            <div className="container mx-auto px-4">
-                <div className="max-w-7xl mx-auto">
-                    {/* Section header */}
-                    <motion.div
-                        className="text-center mb-16"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, margin: "-100px" }}
-                        variants={textVariants}
-                    >
-                        <h2 className="mb-4">Professional Experience</h2>
-                        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                            Building and scaling cloud-native infrastructures for mission-critical applications
-                        </p>
-                    </motion.div>
+function Item({ r, i, onActive }: { r: Role; i: number; onActive: (i: number) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  useEffect(() => { if (inView) onActive(i); }, [inView, i, onActive]);
+  return (
+    <motion.article
+      ref={ref}
+      className="border-t border-line py-14"
+      initial={{ opacity: 0.25 }} animate={{ opacity: inView ? 1 : 0.35 }} transition={{ duration: 0.6 }}
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h3 className="text-3xl font-light tracking-tight md:text-5xl">{r.role}</h3>
+        <span className="font-mono text-xs text-fog">{r.period}</span>
+      </div>
+      <div className="mt-2 text-lg text-signal">{r.company} <span className="text-fog">· {r.location}</span></div>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">{r.scope}</p>
+      <ul className="mt-6 space-y-3">
+        {r.points.map((p) => (
+          <li key={p} className="flex gap-4 text-[15px] leading-relaxed text-fog">
+            <span className="mt-2.5 h-px w-4 shrink-0 bg-signal" />
+            {p}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 flex flex-wrap gap-2">
+        {r.stack.map((s) => <span key={s} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-paper/70">{s}</span>)}
+      </div>
+    </motion.article>
+  );
+}
 
-                    {/* Experience timeline */}
-                    <motion.div
-                        className="space-y-8"
-                        variants={containerVariants}
-                        animate="visible"
-                    >
-                        {experienceData.map((exp, index) => (
-                            <motion.div
-                                key={index}
-                                custom={index}
-                                variants={cardVariants}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, margin: "-50px" }}
-                                whileHover="hover"
-                            >
-                                <Card className="overflow-hidden glass-card hover-lift group card-shine">
-                                    <div className="p-8">
-                                        {/* Header */}
-                                        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
-                                            <div className="flex-1">
-                                                <div className="flex items-start gap-3 mb-2">
-                                                    <div className="mt-1 p-2 rounded-lg bg-accent/10 text-accent">
-                                                        <Briefcase className="h-5 w-5" />
-                                                    </div>
-                                                    <div>
-                                                        <h3 className="text-2xl font-bold text-foreground mb-1">
-                                                            {exp.role}
-                                                        </h3>
-                                                        <p className="text-lg font-semibold text-accent">
-                                                            {exp.company}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mt-3 ml-14">
-                                                    <div className="flex items-center gap-1.5">
-                                                        <Calendar className="h-4 w-4" />
-                                                        {exp.duration}
-                                                    </div>
-                                                    <div className="flex items-center gap-1.5">
-                                                        <MapPin className="h-4 w-4" />
-                                                        {exp.location}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* Achievements */}
-                                        <div className="mb-6">
-                                            <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-                                                Key Achievements
-                                            </h4>
-                                            <ul className="space-y-2">
-                                                {exp.achievements.map((achievement, i) => (
-                                                    <li key={i} className="flex items-start gap-3 text-foreground/80">
-                                                        <span className="text-accent mt-1.5 flex-shrink-0">▸</span>
-                                                        <span>{achievement}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-
-                                        {/* Technologies */}
-                                        <div>
-                                            <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
-                                                Technologies Used
-                                            </h4>
-                                            <div className="flex flex-wrap gap-2">
-                                                {exp.technologies.map((tech, i) => (
-                                                    <Badge
-                                                        key={i}
-                                                        variant="outline"
-                                                        className="border-accent/40 text-foreground hover:bg-accent/10 transition-colors"
-                                                    >
-                                                        {tech}
-                                                    </Badge>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </Card>
-                            </motion.div>
-                        ))}
-                    </motion.div>
-                </div>
+export default function Experience() {
+  const [active, setActive] = useState(0);
+  const r = experience[active];
+  return (
+    <section id="work" className="mx-auto max-w-[1600px] px-4 py-32 md:px-10">
+      <SectionLabel index="04">Release history</SectionLabel>
+      <div className="grid gap-10 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <div className="sticky top-28">
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-fog">v{experience.length - active}.0 — {active === 0 ? "current" : "shipped"}</div>
+            <div className="relative mt-4 h-[0.9em] overflow-hidden text-[28vw] leading-[0.9] font-light tracking-tighter md:text-[11vw]">
+              <AnimatePresence mode="popLayout">
+                <motion.div key={r.start} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }} transition={{ duration: 0.8, ease }}>
+                  {r.start}
+                </motion.div>
+              </AnimatePresence>
             </div>
-        </section>
-    );
-};
-
-export default Experience;
+            <div className="mt-8 hidden space-y-2 md:block">
+              {experience.map((e, i) => (
+                <div key={e.company} className={`flex items-center gap-3 text-sm transition-colors ${i === active ? "text-paper" : "text-fog/60"}`}>
+                  <span className={`h-px transition-all duration-500 ${i === active ? "w-10 bg-signal" : "w-4 bg-line"}`} />
+                  {e.company}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="md:col-span-8">
+          {experience.map((e, i) => <Item key={e.company} r={e} i={i} onActive={setActive} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
