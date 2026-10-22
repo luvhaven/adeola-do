@@ -17,18 +17,18 @@ function Item({ r, i, onActive }: { r: Role; i: number; onActive: (i: number) =>
         <h3 className="text-3xl font-light tracking-tight md:text-5xl">{r.role}</h3>
         <span className="font-mono text-xs text-fog">{r.period}</span>
       </div>
-      <div className="mt-2 text-lg text-signal">{r.company} <span className="text-fog">· {r.location}</span></div>
+      <div className="mt-2 text-lg text-paper/90">{r.company} <span className="text-fog">· {r.location}</span></div>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">{r.scope}</p>
       <ul className="mt-6 space-y-3">
         {r.points.map((p) => (
-          <li key={p} className="flex gap-4 text-[15px] leading-relaxed text-fog">
-            <span className="mt-2.5 h-px w-4 shrink-0 bg-signal" />
+          <li key={p} className="flex gap-4 text-base leading-relaxed text-fog">
+            <span className="mt-3 h-px w-4 shrink-0 bg-paper/30" />
             {p}
           </li>
         ))}
       </ul>
       <div className="mt-8 flex flex-wrap gap-2">
-        {r.stack.map((s) => <span key={s} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-paper/70">{s}</span>)}
+        {r.stack.map((s) => <span key={s} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-paper/70">{s}</span>)}
       </div>
     </motion.article>
   );
@@ -43,7 +43,7 @@ export default function Experience() {
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="sticky top-28">
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-fog">v{experience.length - active}.0 — {active === 0 ? "current" : "shipped"}</div>
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-fog">v{experience.length - active}.0 — {active === 0 ? "current" : "shipped"}</div>
             <div className="relative mt-4 h-[0.9em] overflow-hidden text-[28vw] leading-[0.9] font-light tracking-tighter md:text-[11vw]">
               <AnimatePresence mode="popLayout">
                 <motion.div key={r.start} initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }} transition={{ duration: 0.8, ease }}>

@@ -71,7 +71,7 @@ export default function CommandPalette() {
                   <li key={c.label}>
                     <button onMouseEnter={() => setI(idx)} onClick={() => exec(c)} className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm ${idx === i ? "bg-signal text-ink" : "text-paper"}`}>
                       {c.label}
-                      <span className={`font-mono text-[11px] ${idx === i ? "text-ink/70" : "text-fog"}`}>{c.hint}</span>
+                      <span className={`font-mono text-xs ${idx === i ? "text-ink/70" : "text-fog"}`}>{c.hint}</span>
                     </button>
                   </li>
                 ))}

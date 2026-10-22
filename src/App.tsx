@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { useLenis } from "@/lib/useLenis";
-import Preloader from "@/components/Preloader";
+import Preloader, { hasBooted } from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
 import Nav from "@/components/Nav";
 import CommandPalette from "@/components/CommandPalette";
@@ -18,12 +18,14 @@ import Credentials from "@/components/Credentials";
 import Contact from "@/components/Contact";
 
 export default function App() {
-  const [booted, setBooted] = useState(false);
+  const [booted, setBooted] = useState(hasBooted);
+  const done = useCallback(() => setBooted(true), []);
   useLenis();
 
   return (
     <div className="grain">
-      <AnimatePresence>{!booted && <Preloader onDone={() => setBooted(true)} />}</AnimatePresence>
+      <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+      <AnimatePresence>{!booted && <Preloader onDone={done} />}</AnimatePresence>
       <Cursor />
       <Nav />
       <CommandPalette />

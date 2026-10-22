@@ -47,7 +47,7 @@ export default function Contact() {
           <a href={profile.resumePdf} download className="flex items-center gap-3 text-fog hover:text-paper"><FileDown className="size-4" /> Resume PDF</a>
           <a href="/resume.html" target="_blank" className="flex items-center gap-3 text-fog hover:text-paper"><ArrowUpRight className="size-4" /> Web resume</a>
         </div>
-        <div className="mt-10 flex flex-wrap justify-between gap-4 font-mono text-[11px] text-fog">
+        <div className="mt-10 flex flex-wrap justify-between gap-4 font-mono text-xs text-fog">
           <span>© {new Date().getFullYear()} {profile.name}</span>
           <span>Press ⌘K / Ctrl+K anywhere</span>
           <span>Built with React 19 · Three.js · Motion · Tailwind v4</span>

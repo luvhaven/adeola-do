@@ -56,7 +56,7 @@ function Dots() {
           void main(){
             float d = length(gl_PointCoord-.5); if(d>.5) discard;
             float a = smoothstep(-.15,.6,vFace) * (.25 + vWave*.55);
-            vec3 c = mix(vec3(.49,.36,1.), vec3(.77,1.,.3), vWave*smoothstep(.2,1.,vFace));
+            vec3 c = mix(vec3(.55,.58,.65), vec3(.77,1.,.3), vWave*smoothstep(.2,1.,vFace));
             gl_FragColor = vec4(c, a);
           }`,
       }),
@@ -112,7 +112,7 @@ function World() {
       {pts.map((p, i) => (
         <mesh key={i} position={p}>
           <sphereGeometry args={[nodes[i][3] ? 0.045 : 0.03, 16, 16]} />
-          <meshBasicMaterial color={nodes[i][3] ? "#c4ff4d" : "#7c5cff"} />
+          <meshBasicMaterial color={nodes[i][3] ? "#c4ff4d" : "#8a8f9e"} />
         </mesh>
       ))}
     </group>

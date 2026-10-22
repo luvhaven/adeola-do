@@ -19,9 +19,9 @@ export default function Credentials() {
             >
               <div>
                 <div className="text-lg font-light">{c.name}</div>
-                <div className="mt-1 font-mono text-[11px] text-fog">{c.issuer} · {c.year}</div>
+                <div className="mt-1 font-mono text-xs text-fog">{c.issuer} · {c.year}</div>
               </div>
-              <span className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider ${badge[c.status]}`}>{label[c.status]}</span>
+              <span className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${badge[c.status]}`}>{label[c.status]}</span>
             </motion.div>
           ))}
         </div>
@@ -32,7 +32,7 @@ export default function Credentials() {
               className={`rounded-3xl border p-8 ${i === 0 ? "border-pulse/40 bg-gradient-to-br from-pulse/15 to-transparent" : "border-line bg-ink-2"}`}
               initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: i * 0.1 }}
             >
-              <div className="font-mono text-[11px] text-fog">{e.period}</div>
+              <div className="font-mono text-xs text-fog">{e.period}</div>
               <div className="mt-4 text-3xl font-light tracking-tight md:text-4xl">{e.degree}</div>
               <div className="mt-2 text-paper/70">{e.institution}</div>
               <div className="mt-4 text-sm text-fog">{e.note}</div>

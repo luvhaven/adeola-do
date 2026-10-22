@@ -25,7 +25,7 @@ export default function Signals() {
         >
           <div className="text-7xl font-light tracking-tighter tabular-nums md:text-8xl"><Count to={s.value} suffix={s.suffix} /></div>
           <div className="mt-3 text-sm text-paper">{s.label}</div>
-          <div className="mt-1 font-mono text-[11px] text-fog">{s.detail}</div>
+          <div className="mt-1 font-mono text-xs text-fog">{s.detail}</div>
         </motion.div>
       ))}
     </section>

@@ -61,15 +61,15 @@ export default function Capabilities() {
             initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1, ease, delay: (i % 4) * 0.07 }}
           >
             <div className="flex items-start justify-between">
-              <span className="font-mono text-[11px] text-fog">0{i + 1}</span>
+              <span className="font-mono text-xs text-fog">0{i + 1}</span>
               <div className="flex flex-wrap justify-end gap-1.5">
-                {c.tags.map((t) => <span key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] text-fog">{t}</span>)}
+                {c.tags.map((t) => <span key={t} className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-fog">{t}</span>)}
               </div>
             </div>
             <div className={`my-6 ${i === 0 ? "h-40 md:h-64" : "h-12"} opacity-80`}><Glyph k={c.key} /></div>
             <div>
               <h3 className={`${i === 0 ? "text-4xl md:text-5xl" : "text-2xl"} font-light tracking-tight`}>{c.title}</h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-fog">{c.body}</p>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-fog">{c.body}</p>
             </div>
           </motion.article>
         ))}

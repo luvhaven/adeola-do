@@ -5,8 +5,8 @@ export const ease = [0.16, 1, 0.3, 1] as const;
 
 export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
   return (
-    <div className="mb-10 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-fog">
-      <span className="text-signal">{index}</span>
+    <div className="mb-10 flex items-center gap-4 font-mono text-xs uppercase tracking-[0.22em] text-fog">
+      <span className="text-paper">{index}</span>
       <span className="h-px w-12 bg-line" />
       <span>{children}</span>
     </div>
@@ -35,7 +35,7 @@ export function RevealText({ lines, className = "" }: { lines: ReactNode[]; clas
 }
 
 /** Button/link that leans toward the cursor. */
-export function Magnetic({ children, className = "", href, onClick, download }: { children: ReactNode; className?: string; href?: string; onClick?: () => void; download?: boolean }) {
+export function Magnetic({ children, className = "", href, onClick, download, label }: { children: ReactNode; className?: string; href?: string; onClick?: () => void; download?: boolean; label?: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
   const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
@@ -51,6 +51,10 @@ export function Magnetic({ children, className = "", href, onClick, download }: 
       href={href}
       onClick={onClick}
       download={download}
+      aria-label={label}
+      role={href ? undefined : "button"}
+      tabIndex={0}
+      onKeyDown={(e) => { if (!href && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onClick?.(); } }}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
       onPointerMove={move}

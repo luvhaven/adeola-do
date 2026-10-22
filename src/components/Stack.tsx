@@ -18,10 +18,10 @@ export default function Stack() {
                 className={`group flex w-full items-baseline justify-between border-b border-line py-5 text-left transition-colors ${t === i ? "text-paper" : "text-fog hover:text-paper"}`}
               >
                 <span className="flex items-baseline gap-4 text-3xl font-light tracking-tight">
-                  <span className="font-mono text-[11px] text-fog">T{i + 1}</span>
+                  <span className="font-mono text-xs text-fog">T{i + 1}</span>
                   {s.tier}
                 </span>
-                <span className="font-mono text-[11px]">{s.note} · {s.skills.length}</span>
+                <span className="font-mono text-xs">{s.note} · {s.skills.length}</span>
               </button>
             ))}
           </div>

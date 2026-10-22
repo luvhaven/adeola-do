@@ -97,7 +97,7 @@ export default function Incident() {
         <div className="overflow-hidden rounded-3xl border border-line bg-[#07080c] lg:col-span-8">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
             <div className="flex gap-1.5"><span className="size-3 rounded-full bg-heat/80" /><span className="size-3 rounded-full bg-yellow-400/70" /><span className="size-3 rounded-full bg-signal/80" /></div>
-            <span className="font-mono text-[11px] text-fog">oncall@prod-gke · payments</span>
+            <span className="font-mono text-xs text-fog">oncall@prod-gke · payments</span>
             <button onClick={() => { setN(0); setTyping(""); }} className="text-fog hover:text-paper" aria-label="Restart demo"><RotateCcw className="size-4" /></button>
           </div>
           <div ref={body} className="h-[440px] overflow-auto p-5 font-mono text-[12.5px] leading-relaxed md:text-[13px]">
@@ -106,14 +106,14 @@ export default function Incident() {
               <motion.div key={s.cmd} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4">
                 <div><span className="text-signal">❯</span> {s.cmd}</div>
                 {s.out.map((o, j) => <div key={j} className={`whitespace-pre-wrap ${/FATAL|CrashLoop|Error|Warning/.test(o) ? "text-heat" : /✓|successfully|Running|synced/.test(o) ? "text-signal" : "text-fog"}`}>{o}</div>)}
-                <div className="mt-2 border-l border-pulse pl-3 font-sans text-[13px] text-paper/80"># {s.note}</div>
+                <div className="mt-2 border-l border-white/20 pl-3 font-sans text-[13px] text-paper/80"># {s.note}</div>
               </motion.div>
             ))}
             {!done && <div className="mt-4"><span className="text-signal">❯</span> {typing}<span className="blink">▍</span></div>}
             {done && <div className="mt-6 text-signal">Incident resolved · MTTR is a team sport. Want this mindset on your platform? ↓</div>}
           </div>
           <div className="flex items-center justify-between border-t border-line px-5 py-3">
-            <span className="font-mono text-[11px] text-fog">step {Math.min(n + 1, steps.length)}/{steps.length}</span>
+            <span className="font-mono text-xs text-fog">step {Math.min(n + 1, steps.length)}/{steps.length}</span>
             <button
               onClick={run} disabled={busy || done}
               className="rounded-full bg-signal px-5 py-2 text-sm font-medium text-ink transition-opacity disabled:opacity-30"
@@ -125,11 +125,11 @@ export default function Incident() {
 
         <div className="grid gap-3 lg:col-span-4">
           <div className="rounded-3xl border border-line bg-ink-2 p-6">
-            <div className="flex justify-between font-mono text-[11px] text-fog"><span>success rate</span><span className={health > 50 ? "text-signal" : "text-heat"}>{health}%</span></div>
+            <div className="flex justify-between font-mono text-xs text-fog"><span>success rate</span><span className={health > 50 ? "text-signal" : "text-heat"}>{health}%</span></div>
             <Spark health={health} />
           </div>
           <div className="rounded-3xl border border-line bg-ink-2 p-6">
-            <div className="font-mono text-[11px] text-fog">status</div>
+            <div className="font-mono text-xs text-fog">status</div>
             <div className={`mt-3 text-3xl font-light ${done ? "text-signal" : health > 50 ? "text-paper" : "text-heat"}`}>{done ? "Resolved" : health > 50 ? "Monitoring" : n > 2 ? "Root cause found" : "Investigating"}</div>
             <div className="mt-6 space-y-2">
               {["Triage", "Evidence", "Root cause", "Mitigate", "Review"].map((l, i) => {
