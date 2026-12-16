@@ -5,7 +5,7 @@ import { ease, SectionLabel } from "./ui";
 const stages = [
   { k: "commit", tool: "git push", title: "Change as code", body: "Every infra and app change starts as a reviewed pull request. No snowflakes, no console clicks." },
   { k: "ci", tool: "GitHub Actions", title: "Build & test", body: "Pipelines build images, run tests and fail fast, so broken code never reaches a cluster." },
-  { k: "scan", tool: "IAM · RBAC · Secrets", title: "Shift security left", body: "Access control, secrets management and TLS/certificate automation sit in the path to production, not after it." },
+  { k: "scan", tool: "Trivy · SonarQube", title: "Shift security left", body: "Container vulnerability scans and quality gates sit in the path to production, not after it." },
   { k: "iac", tool: "Terraform", title: "Plan the platform", body: "Infrastructure is planned, diffed and applied as code across AWS, GCP, DigitalOcean and Akamai." },
   { k: "sync", tool: "Argo CD", title: "GitOps sync", body: "Git is the source of truth. Argo CD reconciles clusters to it, so drift is visible and reversible." },
   { k: "k8s", tool: "Kubernetes · Helm", title: "Progressive rollout", body: "Health-checked rollouts with resource limits and readiness probes; roll back in one command." },
