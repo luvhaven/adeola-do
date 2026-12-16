@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
-import { capabilities, certifications, experience, profile, skillTiers } from "@/data/profile";
+import { certifications, experience, profile, skills } from "@/data/profile";
 
-// Single-column, ATS-parseable layout. Print to A4 for the PDF.
+// Single-column, ATS-parseable layout that follows the CV section for section. Print to A4 for a PDF.
 const css = `
   @page { size: A4; margin: 14mm 15mm; }
   * { box-sizing: border-box; }
@@ -12,16 +12,19 @@ const css = `
   .contact { color: #555; font-size: 9pt; } .contact a { color: inherit; text-decoration: none; }
   h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .14em; color: #3b6b00; border-bottom: 1px solid #ddd; padding-bottom: 3px; margin: 16px 0 8px; }
   p { margin: 0 0 6px; }
-  .role { margin-bottom: 11px; break-inside: avoid; }
-  .rh { display: flex; justify-content: space-between; font-weight: 600; }
-  .rs { color: #555; font-style: italic; margin: 1px 0 3px; }
-  ul { margin: 2px 0 0 16px; padding: 0; } li { margin: 1.5px 0; }
-  .tech { color: #555; font-size: 9pt; margin-top: 3px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+  .skill { margin: 0 0 3px; }
+  .role { margin-bottom: 11px; }
+  .rh { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; break-after: avoid; }
+  .rh span:last-child { white-space: nowrap; }
+  .rs { color: #555; font-style: italic; margin: 1px 0 3px; break-after: avoid; }
+  ul { margin: 2px 0 0 16px; padding: 0; } li { margin: 1.5px 0; break-inside: avoid; }
+  .edu { display: flex; justify-content: space-between; font-weight: 600; }
   .bar { position: fixed; top: 12px; right: 12px; }
   .bar button { font: inherit; background: #15171c; color: #fff; border: 0; padding: 8px 14px; border-radius: 99px; cursor: pointer; }
   @media print { body { background: #fff; } .page { margin: 0; padding: 0; box-shadow: none; max-width: none; } .bar { display: none; } }
 `;
+
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 function Resume() {
   return (
@@ -32,41 +35,40 @@ function Resume() {
         <h1>{profile.name}</h1>
         <div className="head">{profile.headline}</div>
         <div className="contact">
-          {profile.location} · Open to remote &amp; international roles · <a href={`mailto:${profile.email}`}>{profile.email}</a> · {profile.phone} ·{" "}
-          <a href={profile.linkedin}>linkedin.com/in/adeoladaniel-oriazowan</a> · <a href={profile.github}>github.com/ayanfe5</a>
+          {profile.location} · Open to Remote &amp; Relocation · {profile.phone} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <br />
+          <a href={profile.linkedin}>{bare(profile.linkedin)}</a> · <a href={profile.github}>{bare(profile.github)}</a> · Portfolio: <a href={profile.portfolio}>{profile.portfolio}</a>
         </div>
 
-        <h2>Profile</h2>
-        {profile.summary.map((s) => <p key={s}>{s}</p>)}
-        <p>Targeting Senior DevOps Engineer, Platform Engineer, Site Reliability Engineer, Cloud Infrastructure Engineer and DevSecOps roles where reliability, security, automation and engineering excellence intersect.</p>
+        <h2>Professional summary</h2>
+        <p>{profile.summary.join(" ")}</p>
 
-        <h2>Core competencies</h2>
-        <div className="grid">
-          {capabilities.map((c) => <div key={c.key}><b>{c.title}:</b> {c.tags.join(", ")}</div>)}
-        </div>
+        <h2>Technical skills</h2>
+        {skills.map((s) => <p className="skill" key={s.category}><b>{s.category}:</b> {s.line ?? s.items.join(", ")}</p>)}
 
         <h2>Professional experience</h2>
         {experience.map((r) => (
           <div className="role" key={r.company}>
-            <div className="rh"><span>{r.role}, {r.company}</span><span>{r.period}</span></div>
-            <div className="rs">{r.scope}</div>
+            <div className="rh"><span>{r.role}{r.team ? `, ${r.team}` : ""}</span><span>{r.period}</span></div>
+            <div className="rs">{r.company}, {r.location}</div>
             <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            <div className="tech"><b>Environment:</b> {r.stack.join(", ")}</div>
           </div>
         ))}
 
-        <h2>Technical skills</h2>
-        {skillTiers.map((t) => <p key={t.tier}><b>{t.note}:</b> {t.skills.join(", ")}</p>)}
-
-        <h2>Certifications &amp; training</h2>
+        <h2>Certifications</h2>
         <ul>
           {certifications.map((c) => (
-            <li key={c.name}>{c.name}, {c.issuer}, {c.year}{c.status === "progress" ? " (in progress)" : ""}</li>
+            <li key={c.name}>{c.name}{c.name.includes(c.issuer) ? "" : `, ${c.issuer}`} ({c.status === "progress" ? "In Progress" : c.year})</li>
           ))}
         </ul>
 
         <h2>Education</h2>
-        <ul>{profile.education.map((e) => <li key={e.degree}><b>{e.degree}</b>, {e.institution}, {e.period}</li>)}</ul>
+        {profile.education.map((e) => (
+          <div key={e.degree}>
+            <div className="edu"><span>{e.degree}</span><span>{e.period}</span></div>
+            <div className="rs">{e.institution}, {e.note}</div>
+          </div>
+        ))}
       </div>
     </>
   );

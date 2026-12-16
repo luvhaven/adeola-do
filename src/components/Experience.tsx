@@ -17,7 +17,7 @@ function Item({ r, i, onActive }: { r: Role; i: number; onActive: (i: number) =>
         <h3 className="text-3xl font-light tracking-tight md:text-5xl">{r.role}</h3>
         <span className="font-mono text-xs text-fog">{r.period}</span>
       </div>
-      <div className="mt-2 text-lg text-paper/90">{r.company} <span className="text-fog">· {r.location}</span></div>
+      <div className="mt-2 text-lg text-paper/90">{r.company} <span className="text-fog">· {r.team ? `${r.team} · ` : ""}{r.location}</span></div>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/80">{r.scope}</p>
       <ul className="mt-6 space-y-3">
         {r.points.map((p) => (

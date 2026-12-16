@@ -215,8 +215,8 @@ function Stage({ show, three, px, py, progress }: { show: boolean; three: boolea
           className="absolute top-[45%] left-[-36%] flex w-max items-center gap-2.5 rounded-2xl border border-white/10 bg-ink-2/70 py-1.5 pr-3.5 pl-3 shadow-xl shadow-black/40 backdrop-blur-xl md:left-[-30%] lg:top-auto lg:bottom-[25%] lg:left-[-13%] lg:gap-3 lg:py-2 lg:pr-4"
           initial={{ opacity: 0, y: 18, scale: 0.9 }} animate={show ? { opacity: 1, y: 0, scale: 1 } : {}} transition={{ ...pop, delay: 1.4 }}
         >
-          <span className="font-serif text-[32px] leading-none text-signal italic lg:text-5xl">{years.value}</span>
-          <span className="text-[11px] leading-tight text-paper/85 lg:text-xs">years in<br />production ops</span>
+          <span className="font-serif text-[32px] leading-none text-signal italic lg:text-5xl">{years.value}{years.suffix}</span>
+          <span className="text-[11px] leading-tight text-paper/85 lg:text-xs">years cloud &amp;<br />platform engineering</span>
         </motion.div>
 
         <motion.button
@@ -301,7 +301,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               Hire me as your <RoleTicker />
             </p>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-fog md:text-[17px] lg:mt-6">
-              {profile.tagline} Kubernetes, Terraform, AWS &amp; GCP, GitOps, observability and incident response for fintech and production systems across four countries.
+              {profile.tagline} Kubernetes, Terraform, AWS &amp; GCP, GitOps, observability and incident response for a regulated fintech group spanning 30+ subsidiaries.
             </p>
           </motion.div>
 

@@ -34,7 +34,7 @@ export default function HireDock() {
             <img src={photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-1 ring-white/10" />
             <div className="hidden pr-3 pl-1.5 leading-tight sm:block">
               <div className="text-sm text-paper">Adeola · Senior DevOps &amp; Platform</div>
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-signal"><span className="size-1.5 rounded-full bg-signal" />Open to remote roles</div>
+              <div className="flex items-center gap-1.5 font-mono text-[11px] text-signal"><span className="size-1.5 rounded-full bg-signal" />Open to remote &amp; relocation</div>
             </div>
             <a href={profile.resumePdf} download className="flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-2.5 text-sm hover:border-paper/40" aria-label="Download resume">
               <FileDown className="size-4" /><span className="hidden sm:inline">Resume</span>
