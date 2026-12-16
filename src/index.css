@@ -71,6 +71,12 @@ body {
 .marquee { animation: marquee var(--dur, 40s) linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+.orbit { animation: orbit 60s linear infinite; transform-origin: 50% 50%; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+.ping { animation: ping 2s var(--ease-expo) infinite; }
+@keyframes ping { 70%, 100% { transform: scale(3.2); opacity: 0; } }
+
 .blink { animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -78,4 +84,4 @@ body {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 
-:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }

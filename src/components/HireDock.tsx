@@ -4,7 +4,7 @@ import { ArrowUpRight, FileDown } from "lucide-react";
 import { profile } from "@/data/profile";
 import { scrollToId } from "@/lib/useLenis";
 import { ease } from "./ui";
-import photo from "@/assets/profile-photo-enhanced.png";
+import photo from "@/assets/portrait-avatar.webp";
 
 // Floating call-to-action: appears once the hero is gone, hides at the contact section.
 export default function HireDock() {
@@ -31,7 +31,7 @@ export default function HireDock() {
           transition={{ duration: 0.6, ease }}
         >
           <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-ink-2/85 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-xl">
-            <img src={photo} alt="" className="size-9 rounded-full object-cover object-[50%_22%]" />
+            <img src={photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-1 ring-white/10" />
             <div className="hidden pr-3 pl-1.5 leading-tight sm:block">
               <div className="text-sm text-paper">Adeola · Senior DevOps &amp; Platform</div>
               <div className="flex items-center gap-1.5 font-mono text-[11px] text-signal"><span className="size-1.5 rounded-full bg-signal" />Open to remote roles</div>
