@@ -39,7 +39,7 @@ export default function Stack() {
             ))}
           </div>
         </div>
-        <div className="relative hidden min-h-[420px] md:col-span-7 md:block">
+        <div className="relative hidden min-h-[420px] md:sticky md:top-28 md:col-span-7 md:block md:self-start">
           <AnimatePresence mode="wait">
             <motion.div key={t} className="flex flex-wrap content-start gap-2.5" exit={{ opacity: 0, transition: { duration: 0.15 } }}>
               {skills[t].items.map((s, i) => (

@@ -161,7 +161,10 @@ export const experience: Role[] = [
   },
 ];
 
-/** The CV's technical skills. `line` is the CV wording where it groups services under a provider. */
+/**
+ * The CV's technical skills. `items` are the chips on the site; `line` is the CV's own wording for the resume,
+ * set wherever the site list differs from it (services grouped under a provider, or site-only tools).
+ */
 export type SkillGroup = { category: string; items: string[]; line?: string };
 
 export const skills: SkillGroup[] = [
@@ -172,10 +175,18 @@ export const skills: SkillGroup[] = [
   },
   { category: "Containers & Orchestration", items: ["Kubernetes", "Amazon EKS", "GKE", "AKS", "Docker", "Docker Compose", "Helm", "Rancher", "Ingress", "cert-manager"] },
   { category: "Infrastructure as Code", items: ["Terraform", "AWS CloudFormation", "Azure ARM Templates", "Ansible"] },
-  { category: "CI/CD & GitOps", items: ["GitHub Actions", "Jenkins", "Argo CD", "Azure DevOps", "GitOps", "release automation"] },
+  {
+    category: "CI/CD & GitOps",
+    line: "GitHub Actions, Jenkins, Argo CD, Azure DevOps, GitOps, release automation",
+    items: ["GitHub Actions", "Jenkins", "Argo CD", "Azure DevOps", "GitOps", "release automation", "SonarQube"],
+  },
   { category: "Observability & SRE", items: ["Prometheus", "Grafana", "Loki", "New Relic", "Datadog", "CloudWatch", "alerting", "SLI/SLO/SLA", "incident response", "root-cause analysis", "runbooks"] },
   { category: "Databases & Messaging", items: ["PostgreSQL", "Cloud SQL", "AlloyDB", "Redis", "RabbitMQ", "Kafka", "Datastream", "replication", "backups"] },
-  { category: "Security & Networking", items: ["IAM", "RBAC", "External Secrets", "AWS Secrets Manager", "TLS/SSL", "DNS", "load balancing", "NAT", "private networking"] },
+  {
+    category: "Security & Networking",
+    line: "IAM, RBAC, External Secrets, AWS Secrets Manager, TLS/SSL, DNS, load balancing, NAT, private networking",
+    items: ["IAM", "RBAC", "External Secrets", "AWS Secrets Manager", "Trivy", "TLS/SSL", "DNS", "load balancing", "NAT", "private networking"],
+  },
   { category: "Scripting & Systems", items: ["Linux", "Bash", "Python", "YAML", "JSON"] },
 ];
 
