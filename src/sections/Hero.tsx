@@ -27,7 +27,7 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="hero-stage" ref={stage}>
         <h1 className="hero-title">
-          <span className="t1 l">Go to</span> <span className="t1 r">bed.</span> <span className="t2 l">I’ve got</span> <span className="t2 r">production.</span>
+          <span className="t1 l">Go to</span> <span className="t1 r">bed.</span> <br /><span className="t2 l">I’ve got</span> <span className="t2 r">production.</span>
         </h1>
         <div className="hero-figure">
           <picture>
