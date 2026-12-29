@@ -28,7 +28,7 @@ npm run preview    # serve the build
 - **A new job, tool or certificate:** edit `profile.ts`. The rota (each bar is drawn to the dates), the tower of windows, the fit check and the web résumé follow. If a spec might spell a new tool several ways, add an alias in `match.ts`. If the tool was listed there under `elsewhere` (not on the CV), remove it. If its skill group has a `line`, add the tool there too, or the web résumé will not show it.
 - **A new current job** also needs `tonight` in `copy.ts`, the intro and the Tonight fact in `Hero.tsx`, the paragraph in `City.tsx` and the description in `index.html`.
 - **The rota** draws "Present" up to the day of the build, so redeploy now and then, and at least each January.
-- **The PDF:** `public/Adeola_Daniel-Oriazowan-RESUME.pdf` is the authored CV itself. When it changes, replace it and bring `profile.ts` in line.
+- **The PDF:** `public/Adeola_Daniel-Oriazowan-RESUME.pdf` is printed from the web résumé. After any change to `profile.ts` that the résumé shows, print it again (below) and check it is still two pages.
 - **Every claim** on the site should be one the CV makes. The incident drill is invented and says so on the page.
 
 ## Without the extras
@@ -37,7 +37,7 @@ The text is in the HTML before any script runs. Without WebGL the sky becomes a 
 
 ## Printing the web résumé to PDF
 
-Optional: this overwrites the authored CV in `public/`.
+This overwrites the PDF in `public/`, the one visitors download.
 
 ```bash
 npm run build
