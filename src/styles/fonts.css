@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "Mona Sans";
+  src: url("@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+/* Afrotype's Danfo, drawn from the lettering on Lagos buses. Used twice: on the bus, and when the lights come back. */
+@font-face {
+  font-family: "Danfo";
+  src: url("@fontsource-variable/danfo/files/danfo-latin-elsh-normal.woff2") format("woff2");
+  font-display: swap;
+}

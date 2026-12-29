@@ -28,40 +28,6 @@ export const profile = {
   ],
 };
 
-export const targetRoles = [
-  "Senior DevOps Engineer",
-  "Senior Platform Engineer",
-  "Site Reliability Engineer",
-  "Cloud Infrastructure Engineer",
-  "DevOps Lead",
-  "Platform Reliability Engineer",
-  "Production Engineer",
-  "DevSecOps Engineer",
-  "Release Engineer",
-  "Cloud Security Engineer",
-];
-
-// Facts only, each one stated in the CV.
-export const signals = [
-  { value: 6, suffix: "+", label: "Years cloud & platform engineering", detail: "AWS · GCP · Azure since 2020" },
-  { value: 30, suffix: "+", label: "Subsidiaries on the platform", detail: "Incl. Kolomoni MFB · Ercaspay" },
-  { value: 4, suffix: "", label: "Clouds in current estate", detail: "AWS · GCP · DigitalOcean · Akamai" },
-  { value: 3, suffix: "", label: "Managed Kubernetes platforms", detail: "EKS · GKE · AKS" },
-];
-
-export type Capability = { key: string; title: string; body: string; tags: string[] };
-
-export const capabilities: Capability[] = [
-  { key: "platform", title: "Cloud & Platform Engineering", body: "Designing, operating and troubleshooting Kubernetes platforms and containerised workloads across production and non-production environments.", tags: ["Kubernetes", "Helm", "Rancher", "EKS · GKE · AKS"] },
-  { key: "iac", title: "Infrastructure as Code", body: "Terraform-led automation and environment standardisation, with cloud infrastructure held in a version-controlled source of truth.", tags: ["Terraform", "Ansible", "CloudFormation"] },
-  { key: "gitops", title: "CI/CD & GitOps", body: "Delivery workflows with GitHub Actions and Argo CD that make deployments repeatable and cut manual production changes.", tags: ["GitHub Actions", "Argo CD", "Jenkins"] },
-  { key: "sre", title: "Site Reliability Engineering", body: "Monitoring, dashboards and alerting aligned with service-level objectives, across uptime, deployments, performance and incidents.", tags: ["Prometheus", "Grafana", "Loki", "SLOs"] },
-  { key: "ops", title: "Production Operations", body: "Incident response, root-cause analysis and permanent remediation for distributed systems, under controlled change management.", tags: ["RCA", "Change Mgmt", "Runbooks"] },
-  { key: "sec", title: "Cloud Security", body: "IAM, RBAC, secrets management and TLS/certificate automation built into infrastructure for a regulated environment.", tags: ["IAM", "RBAC", "Secrets", "TLS"] },
-  { key: "net", title: "Networking & Data Platforms", body: "DNS, ingress, load balancing, NAT and private networking; PostgreSQL, Redis, RabbitMQ and Kafka in production.", tags: ["DNS", "Ingress", "Kafka", "Redis"] },
-  { key: "enable", title: "Platform Enablement", body: "Primary engineering contact for developers, deployments and production escalations, running developer-facing platform operations.", tags: ["DX", "Migrations", "Escalations"] },
-];
-
 export type Role = {
   company: string;
   role: string;
