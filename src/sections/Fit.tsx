@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { sampleSpec } from "@/data/copy";
 import { profile } from "@/data/profile";
 import { floors, match, type Match } from "@/lib/match";
+import { useSeen } from "@/ui/hooks";
 
 const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 
@@ -19,6 +20,7 @@ export default function Fit() {
   const [result, setResult] = useState<Match | null>(null);
   const [empty, setEmpty] = useState(false);
   const out = useRef<HTMLDivElement>(null);
+  const head = useSeen<HTMLHeadingElement>();
   const lit = useMemo(() => new Set(result?.lit), [result]);
 
   const run = (text: string) => {
@@ -39,7 +41,7 @@ export default function Fit() {
     <section id="fit" className="sheet fit" data-ground="night" aria-labelledby="fit-title">
       <div className="wrap fit-grid">
         <div className="fit-side">
-          <h2 id="fit-title" className="display">Hold your job spec up to the light.</h2>
+          <h2 id="fit-title" className="display lines" ref={head}><span><i>Hold your</i></span> <span><i>job spec up</i></span> <span><i>to the light.</i></span></h2>
           <p>Paste it in. A window lights up for everything you ask for that’s on my CV. Anything that isn’t gets listed too.</p>
 
           <form onSubmit={(e) => { e.preventDefault(); run(spec); }}>

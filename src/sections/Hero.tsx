@@ -1,25 +1,44 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { mailto } from "@/data/copy";
 import { profile } from "@/data/profile";
 import { clamp, smooth } from "@/night/color";
+import { live, reducedMotion } from "@/night/engine";
 import { useNight } from "@/ui/hooks";
 import avif888 from "@/assets/portrait-888.avif";
 import webp888 from "@/assets/portrait-888.webp";
 import avif600 from "@/assets/portrait-600.avif";
 import webp600 from "@/assets/portrait-600.webp";
+import rim from "@/assets/portrait-rim.webp";
 
 export default function Hero() {
   const stage = useRef<HTMLDivElement>(null);
-  const shade = useRef<HTMLDivElement>(null);
+  const lean = useRef(0);
+  const tilt = useRef(0);
+  const figure = useRef<HTMLDivElement>(null);
 
-  useNight(({ progress }) => {
+  // The light on the portrait is cut to its outline. Those two files can wait until the page has painted.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      Promise.all([webp600, rim].map((src) => { const img = new Image(); img.src = src; return img.decode(); })).then(() => {
+        figure.current?.style.setProperty("--cut", `url(${webp600})`);
+        figure.current?.style.setProperty("--edge", `url(${rim})`);
+        figure.current?.setAttribute("data-lit", "");
+      }, () => {});
+    }, 700);
+    return () => clearTimeout(id);
+  }, []);
+
+  useNight(({ progress, vw, vh }) => {
     const p = progress("top");
     if (p > 1.6 || !stage.current) return;
-    // The night tint is cut to the portrait's outline. Nobody needs that file until dusk.
-    if (p > 0.01 && shade.current && !shade.current.style.maskImage) shade.current.style.maskImage = `url(${webp600})`;
     const s = stage.current.style;
-    s.setProperty("--dusk", smooth(clamp((p - 0.2) / 0.4)).toFixed(3));
+    s.setProperty("--dusk", smooth(clamp((p - 0.16) / 0.36)).toFixed(3));
     s.setProperty("--intro", smooth(clamp((p - 0.1) / 0.2)).toFixed(3));
+    const free = live.pointer.seen && !reducedMotion();
+    lean.current += ((free ? live.pointer.x / vw - 0.5 : 0) - lean.current) * 0.06;
+    tilt.current += ((free ? live.pointer.y / vh - 0.5 : 0) - tilt.current) * 0.06;
+    s.setProperty("--lean", lean.current.toFixed(4));
+    s.setProperty("--tilt", tilt.current.toFixed(4));
     s.setProperty("--leave", smooth(clamp((p - 0.7) / 0.3)).toFixed(3));
   });
 
@@ -29,12 +48,13 @@ export default function Hero() {
         <h1 className="hero-title">
           <span className="t1 l">Go to</span> <span className="t1 r">bed.</span> <br /><span className="t2 l">I’ve got</span> <span className="t2 r">production.</span>
         </h1>
-        <div className="hero-figure">
+        <div className="hero-figure" ref={figure}>
           <picture>
             <source type="image/avif" srcSet={`${avif600} 600w, ${avif888} 888w`} sizes="(max-width: 760px) 82vw, 60vh" />
             <img src={webp888} srcSet={`${webp600} 600w, ${webp888} 888w`} sizes="(max-width: 760px) 82vw, 60vh" width={888} height={1274} alt="Adeola Daniel-Oriazowan, smiling, in a bottle-green dress" fetchPriority="high" />
           </picture>
-          <div className="hero-shade" ref={shade} />
+          <div className="hero-shade" />
+          <div className="hero-rim" />
         </div>
         <div className="hero-intro">
           <p>

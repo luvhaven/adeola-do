@@ -1,66 +1,76 @@
 import { tonight } from "@/data/copy";
-import { certifications, experience, profile } from "@/data/profile";
+import { certifications, experience, profile, type Role } from "@/data/profile";
+import { useSeen } from "@/ui/hooks";
 
-const [now, ...before] = experience;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const FIRST = 2017;
+/** The chart ends a year after the current job's calendar year began, so "Present" always runs to the edge. */
+const LAST = Number(experience[0].start) + 2;
 
-const years = (period: string) => {
-  const y = period.match(/\d{4}/g) ?? [];
-  return y[0] === y[1] ? y[0] : `${y[0]} – ${y[1]?.slice(2)}`;
-};
+/** "Apr 2024 – May 2025" as a start and a length, both as shares of the chart. */
+function span(period: string) {
+  const [from, to] = period.split("–").map((s) => s.trim());
+  const at = (s: string) => (s === "Present" ? LAST : Number(s.slice(-4)) + MONTHS.indexOf(s.slice(0, 3)) / 12);
+  const share = (y: number) => ((y - FIRST) / (LAST - FIRST)) * 100;
+  return { "--from": `${share(at(from)).toFixed(2)}%`, "--long": `${(share(at(to)) - share(at(from))).toFixed(2)}%` } as React.CSSProperties;
+}
 
+const short = (company: string) => company.replace(/ \(.*| Development.*| Technical.*/, "");
+
+function Shift({ r, on }: { r: Role; on: boolean }) {
+  return (
+    <details className="shift" data-on={on || undefined} open={on}>
+      <summary>
+        <span className="shift-name">{short(r.company)}</span>
+        <span className="shift-role">{r.role}</span>
+        <span className="shift-track" aria-hidden="true"><i style={span(r.period)}>{on && <b>On now</b>}</i></span>
+        <span className="shift-when">{r.period}</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" strokeWidth="2.5" /></svg>
+      </summary>
+      <div className="shift-body">
+        <p className="shift-meta">{r.company}<br />{r.location}</p>
+        {on ? (
+          <div>
+            <div className="shift-lead">{tonight.map((t) => <p key={t}>{t}</p>)}</div>
+            <details className="more">
+              <summary>Everything I do there</summary>
+              <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </details>
+          </div>
+        ) : <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+      </div>
+    </details>
+  );
+}
+
+/** The CV as a duty rota: every bar is drawn to the dates. */
 export default function Roster() {
+  const [head, chart, papers] = [useSeen<HTMLHeadingElement>(), useSeen<HTMLDivElement>(), useSeen<HTMLUListElement>()];
   return (
     <section id="work" className="sheet roster" data-ground="day" aria-labelledby="work-title">
       <div className="wrap">
-        <h2 id="work-title" className="display">Who’s on tonight?</h2>
+        <h2 id="work-title" className="display lines" ref={head}><span><i>Who’s on</i></span> <span><i>tonight?</i></span></h2>
 
-        <article className="now">
-          <div className="now-who">
-            <h3>{now.role}</h3>
-            <p className="now-where">{now.company}</p>
-            <p>{now.period}, {now.location.split(",")[0]}</p>
+        <div className="rota" ref={chart} style={{ "--years": LAST - FIRST } as React.CSSProperties}>
+          <div className="rota-years" aria-hidden="true">
+            {Array.from({ length: LAST - FIRST }, (_, i) => <span key={i}>{FIRST + i}</span>)}
           </div>
-          <div className="now-what">
-            {tonight.map((t) => <p key={t}>{t}</p>)}
-            <details className="more">
-              <summary>Everything I do there</summary>
-              <ul>{now.points.map((p) => <li key={p}>{p}</li>)}</ul>
-            </details>
-          </div>
-        </article>
+          {experience.map((r, i) => <Shift key={r.company} r={r} on={i === 0} />)}
+        </div>
 
-        <h3 className="roster-sub">Earlier shifts</h3>
-        <div className="shifts">
-          {before.map((r) => (
-            <details key={r.company} className="shift">
-              <summary>
-                <span className="shift-years">{years(r.period)}</span>
-                <span className="shift-name">{r.company}</span>
-                <span className="shift-role">{r.role}</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16" stroke="currentColor" strokeWidth="3" /></svg>
-              </summary>
-              <div className="shift-body">
-                <p className="shift-meta">{r.period}<br />{r.location}</p>
-                <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            </details>
+        <h3 className="roster-sub">Certifications and degree</h3>
+        <ul className="papers" ref={papers}>
+          {certifications.map((c) => (
+            <li key={c.name} data-open={c.status === "progress" || undefined}>
+              <b>{c.status === "progress" ? "Next" : c.year}</b>
+              <span>{c.name.replace(" –", "\u00a0–")}</span>
+              <small>{c.status === "progress" ? "In progress" : c.name.includes(c.issuer) ? "Certified" : c.issuer}</small>
+            </li>
           ))}
-        </div>
-
-        <div className="papers">
-          <h3 className="roster-sub">Particulars</h3>
-          <ul>
-            {certifications.map((c) => (
-              <li key={c.name}>
-                <span>{c.name}</span>
-                <span>{c.name.includes(c.issuer) ? "" : `${c.issuer}, `}{c.year.toLowerCase()}</span>
-              </li>
-            ))}
-            {profile.education.map((e) => (
-              <li key={e.degree}><span>{e.degree}, {e.institution}</span><span>{e.period}</span></li>
-            ))}
-          </ul>
-        </div>
+          {profile.education.map((e) => (
+            <li key={e.degree}><b>{e.period.slice(-4)}</b><span>{e.degree}</span><small>{e.institution}</small></li>
+          ))}
+        </ul>
       </div>
     </section>
   );

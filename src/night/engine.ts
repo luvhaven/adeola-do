@@ -1,4 +1,5 @@
 import { clamp, lerp, mixLab, smooth, type Lab } from "./color";
+import { looks } from "./looks";
 import { keys, type Nums } from "./timeline";
 
 export type Frame = {
@@ -11,9 +12,12 @@ export type Frame = {
   /** Seconds since start, and since the last frame. */
   t: number;
   dt: number;
+  /** Dark words or light ones: flips where both can still be read on the sky behind the headline. */
   daylight: boolean;
   /** 0 to 1 through a section, unclamped below 0 and above 1. */
   progress: (id: string) => number;
+  /** Where a section starts, in px from the top of the page. */
+  top: (id: string) => number;
 };
 
 /** Things the visitor controls, read by the scene every frame. */
@@ -21,6 +25,8 @@ export const live = {
   drillPower: 0,
   drillClock: 0,
   flicker: 0,
+  /** How far the bus route scrolls sideways, in px. */
+  route: 0,
   pointer: { x: 0, y: -1, seen: false },
 };
 
@@ -69,6 +75,8 @@ function progress(id: string) {
   return b ? (y - b.top) / Math.max(b.height - vh, 1) : 0;
 }
 
+const top = (id: string) => boxes.get(id)?.top ?? 0;
+
 function sample(): { n: Nums; colors: Lab[] } {
   let hi = stops.findIndex((s) => s.y > y);
   if (hi === -1) hi = stops.length - 1;
@@ -84,7 +92,10 @@ function sample(): { n: Nums; colors: Lab[] } {
   for (const k of Object.keys(na) as (keyof Nums)[]) n[k] = lerp(na[k], nb[k], t);
   n.power = lerp(n.power, live.drillPower, n.drill);
   n.clock += live.drillClock * n.drill;
-  return { n, colors: a.look.map((c, i) => mixLab(c, b.look[i], t)) };
+  // When the drill brings the power back, the whole evening comes back with it.
+  const back = live.drillPower * n.drill;
+  n.glow += back * 0.35;
+  return { n, colors: a.look.map((c, i) => mixLab(mixLab(c, b.look[i], t), looks.night[i], back)) };
 }
 
 function tick(now: number) {
@@ -97,7 +108,7 @@ function tick(now: number) {
   y = y < 0 || reducedMotion() ? target : y + (target - y) * (1 - Math.exp(-dt * 9));
   if (Math.abs(target - y) < 0.1) y = target;
   const { n, colors } = sample();
-  const f: Frame = { n, colors, y, vw, vh, t: (now - t0) / 1000, dt, daylight: colors[1][0] > 0.6, progress };
+  const f: Frame = { n, colors, y, vw, vh, t: (now - t0) / 1000, dt, daylight: colors[1][0] > 0.55, progress, top };
   listeners.forEach((l) => l(f));
 }
 

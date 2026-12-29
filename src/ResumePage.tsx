@@ -4,12 +4,12 @@ import { certifications, experience, profile, skills } from "@/data/profile";
 const css = `
   @page { size: A4; margin: 14mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #ffb41f; font-family: "Mona Sans", Arial, sans-serif; color: #0b2b27; font-size: 10pt; line-height: 1.42; }
+  body { margin: 0; background: #b4cfe0; font-family: "Mona Sans", Arial, sans-serif; color: #0a282c; font-size: 10pt; line-height: 1.42; }
   .page { max-width: 210mm; margin: 24px auto; background: #fff; padding: 16mm 15mm;  }
   h1 { font-size: 30pt; line-height: 1; margin: 0; font-weight: 850; font-stretch: 75%; letter-spacing: -.015em; }
-  .head { font-weight: 600; color: #14574c; margin: 4px 0 6px; font-size: 10pt; }
+  .head { font-weight: 600; color: #0b5a4a; margin: 4px 0 6px; font-size: 10pt; }
   .contact { color: #40544f; font-size: 9pt; } .contact a { color: inherit; text-decoration: none; }
-  h2 { font-size: 11.5pt; font-weight: 800; color: #14574c; border-bottom: 1.5px solid #0b2b27; padding-bottom: 3px; margin: 16px 0 8px; }
+  h2 { font-size: 11.5pt; font-weight: 800; color: #0b5a4a; border-bottom: 1.5px solid #0a282c; padding-bottom: 3px; margin: 16px 0 8px; }
   p { margin: 0 0 6px; }
   .skill { margin: 0 0 3px; }
   .role { margin-bottom: 11px; }
@@ -19,7 +19,7 @@ const css = `
   ul { margin: 2px 0 0 16px; padding: 0; } li { margin: 1.5px 0; break-inside: avoid; }
   .edu { display: flex; justify-content: space-between; font-weight: 600; }
   .bar { position: fixed; top: 12px; right: 12px; }
-  .bar button { font: inherit; background: #0b2b27; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+  .bar button { font: inherit; background: #0a282c; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
   @media (max-width: 720px) { .page { margin: 0; padding: 64px 18px 40px; } .rh, .edu { flex-direction: column; gap: 0; } }
   @media print { body { background: #fff; } .page { margin: 0; padding: 0; box-shadow: none; max-width: none; } .bar { display: none; } }
 `;

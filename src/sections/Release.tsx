@@ -1,7 +1,7 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { stops } from "@/data/copy";
 import { clamp } from "@/night/color";
-import { reducedMotion } from "@/night/engine";
+import { live, reducedMotion } from "@/night/engine";
 import Danfo from "@/ui/Danfo";
 import { useNight } from "@/ui/hooks";
 
@@ -10,13 +10,18 @@ export default function Release() {
   const track = useRef<HTMLDivElement>(null);
   const prev = useRef(0);
 
+  // Without the ride the signs scroll like any other text, so the bar needs its own ground above them.
+  useEffect(() => { if (reducedMotion()) stage.current!.dataset.ground = "night"; }, []);
+
   useNight(({ progress, vw, dt }) => {
     const s = stage.current;
     const t = track.current;
     if (!s || !t || reducedMotion()) return;
     const p = progress("release");
     if (p < -0.6 || p > 1.4) return;
-    const x = clamp(p) * (t.scrollWidth - vw);
+    // The camera rides along the viaduct at the same pace, so the boards stand on the road.
+    live.route = t.scrollWidth - vw;
+    const x = clamp(p) * live.route;
     const speed = clamp(Math.abs(x - prev.current) / Math.max(dt, 0.001) / 1400);
     prev.current = x;
     s.style.setProperty("--x", `${-x.toFixed(1)}px`);
