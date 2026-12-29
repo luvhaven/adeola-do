@@ -31,10 +31,10 @@ export function useCopy(text: string) {
     try {
       await navigator.clipboard.writeText(text);
       setState("copied");
+      setTimeout(() => setState("idle"), 2200);
     } catch {
       setState("failed");
     }
-    setTimeout(() => setState("idle"), 2200);
   }, [text]);
   return [state, copy] as const;
 }

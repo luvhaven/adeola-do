@@ -4,13 +4,14 @@ import { useSeen } from "@/ui/hooks";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const FIRST = 2017;
-/** The chart ends a year after the current job's calendar year began, so "Present" always runs to the edge. */
-const LAST = Number(experience[0].start) + 2;
+/** When the site was built, in years. Fixed at build time so the page and its prerendered HTML agree. */
+declare const __BUILT__: number;
+const LAST = Math.floor(__BUILT__) + 1;
 
 /** "Apr 2024 – May 2025" as a start and a length, both as shares of the chart. */
 function span(period: string) {
   const [from, to] = period.split("–").map((s) => s.trim());
-  const at = (s: string) => (s === "Present" ? LAST : Number(s.slice(-4)) + MONTHS.indexOf(s.slice(0, 3)) / 12);
+  const at = (s: string) => (s === "Present" ? __BUILT__ : Number(s.slice(-4)) + MONTHS.indexOf(s.slice(0, 3)) / 12);
   const share = (y: number) => ((y - FIRST) / (LAST - FIRST)) * 100;
   return { "--from": `${share(at(from)).toFixed(2)}%`, "--long": `${(share(at(to)) - share(at(from))).toFixed(2)}%` } as React.CSSProperties;
 }

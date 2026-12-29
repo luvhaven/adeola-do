@@ -51,6 +51,9 @@ const elsewhere: Record<string, RegExp> = {
   "Node.js": /\bnode(\.?js)\b/i,
   TypeScript: /\btypescript\b/i,
   Ruby: /\bruby\b/i,
+  "C#": /(?<!\w)c#/i,
+  ".NET": /(?<!\w)(?:asp)?\.net\b/i,
+  Kotlin: /\bkotlin\b/i,
   Rust: /\brust\b/i,
   PowerShell: /\bpowershell\b/i,
   Pulumi: /\bpulumi\b/i,
@@ -64,7 +67,9 @@ const elsewhere: Record<string, RegExp> = {
   Nomad: /\bnomad\b/i,
   ECS: /\becs\b|\bfargate\b/i,
   Lambda: /\blambda\b|\bserverless\b/i,
+  "Cloud Run": /\bcloud ?run\b/i,
   Istio: /\bistio\b/i,
+  Cilium: /\bcilium\b/i,
   Linkerd: /\blinkerd\b/i,
   Envoy: /\benvoy\b/i,
   Karpenter: /\bkarpenter\b/i,
@@ -85,6 +90,8 @@ const elsewhere: Record<string, RegExp> = {
   Sentry: /\bsentry\b/i,
   MongoDB: /\bmongo(db)?\b/i,
   MySQL: /\bmysql\b/i,
+  Oracle: /\boracle\b/i,
+  "SQL Server": /\b(?:ms ?sql|sql server)\b/i,
   DynamoDB: /\bdynamo ?db\b/i,
   Cassandra: /\bcassandra\b/i,
   Snowflake: /\bsnowflake\b/i,
@@ -131,7 +138,8 @@ export type Match = {
 export function match(spec: string): Match {
   const lit = tools.filter((t) => t.re.test(spec)).map((t) => t.name);
   const missing = Object.entries(elsewhere).filter(([, re]) => re.test(spec)).map(([name]) => name);
-  const asked = [...spec.matchAll(/(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(?:years|yrs)/gi)].map((m) => Number(m[1])).filter((n) => n > 0 && n <= 20);
+  // "For over 15 years we have…" is the company talking about itself, not a requirement.
+  const asked = [...spec.matchAll(/(?<!\d)(?<!\bfor (?:over|more than|nearly|almost|the (?:past|last)) )(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(?:years|yrs)(?!\s+(?:ago|old|in business))/gi)].map((m) => Number(m[1])).filter((n) => n > 0 && n <= 20);
   const same = (stack: string, tool: string) => stack === tool || (tool === "AWS CloudFormation" && stack === "CloudFormation") || (tool === "Azure ARM Templates" && stack === "ARM Templates") || (tool === "release automation" && stack === "CI/CD");
   const used = experience
     .map((r) => ({ company: r.company, tools: lit.filter((t) => r.stack.some((s) => same(s, t))) }))

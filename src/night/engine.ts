@@ -100,7 +100,7 @@ function sample(): { n: Nums; colors: Lab[] } {
 
 function tick(now: number) {
   raf = requestAnimationFrame(tick);
-  if (!stops.length) return;
+  if (!stops.length || !vw || !vh) return;
   const dt = Math.min((now - last) / 1000, 0.1);
   last = now;
   // Native scrolling stays native; only the scene eases toward it.

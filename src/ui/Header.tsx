@@ -31,7 +31,7 @@ export default function Header() {
     // Words on their way out pass behind a strip of plain sky, not behind the clock.
     const p = progress("top");
     let passing = p > 0.72 && p < 1.2;
-    for (const stage of document.querySelectorAll(".city-stage, .drill-stage, .morning-stage")) {
+    for (const stage of document.querySelectorAll(".city-stage, .release-stage, .drill-stage, .morning-stage")) {
       const r = stage.getBoundingClientRect();
       if (r.top < -8 && r.bottom > 0) passing = true;
     }

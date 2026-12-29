@@ -30,7 +30,7 @@ export default function Fit() {
     // On small screens the result is below the fold of the form.
     requestAnimationFrame(() => {
       const r = out.current?.getBoundingClientRect();
-      if (r && r.top > innerHeight * 0.85) out.current!.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (r && r.top > innerHeight * 0.85) out.current!.scrollIntoView({ block: "center" });
     });
   };
 
@@ -42,7 +42,7 @@ export default function Fit() {
       <div className="wrap fit-grid">
         <div className="fit-side">
           <h2 id="fit-title" className="display lines" ref={head}><span><i>Hold your</i></span> <span><i>job spec up</i></span> <span><i>to the light.</i></span></h2>
-          <p>Paste it in. A window lights up for everything you ask for that’s on my CV. Anything that isn’t gets listed too.</p>
+          <p>Paste it in. A window lights up for every tool you ask for that I work with. Common ones that aren’t on my CV get listed too.</p>
 
           <form onSubmit={(e) => { e.preventDefault(); run(spec); }}>
             <label htmlFor="spec">Job description</label>
@@ -56,13 +56,14 @@ export default function Fit() {
 
           <div ref={out} className="fit-out" role="status">
             {result && (total === 0 ? (
-              <p>I couldn’t find any tools in that text. Try pasting the requirements section.</p>
+              <p>I didn’t recognise any tools in that text. Try pasting the requirements section.</p>
             ) : (
               <>
-                <p className="fit-score"><b>{result.lit.length} of {total}</b> things you asked for {total === 1 ? "is" : "are"} on my CV.</p>
+                <p className="fit-score"><b>{result.lit.length} of {total}</b> {total === 1 ? "skill" : "skills"} I recognised in your spec {result.lit.length === 1 ? "is one" : "are ones"} I have.</p>
                 {result.years !== null && <p>You ask for {result.years}+ years. I have 6+ in cloud and platform engineering{result.years > 6 ? ", so let’s talk about that" : ""}.</p>}
                 {result.used.length > 0 && <ul>{result.used.map((u) => <li key={u.company}><b>{u.company}:</b> {u.tools.join(", ")}</li>)}</ul>}
                 {result.missing.length > 0 && <p>Not on my CV: {list(result.missing)}.</p>}
+                <p className="fit-aside">Anything I didn’t recognise isn’t counted.</p>
                 {result.lit.length > 0 && <a className="btn" href={letter(result)}>Email me about this role</a>}
               </>
             ))}

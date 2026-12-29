@@ -279,7 +279,7 @@ void main(){
     c = t * (n.y > .5 ? 1. : n.y < -.5 ? .4 : .7 + .22 * max(n.z, 0.) + .12 * n.x);
     if (k == ${PAINT.lamp} || k == ${PAINT.tail}) { c = t; a = .95; }
   } else if (kind == ${KIND.beam}) {
-    float fade = pow(1. - vUV.x, 1.7) * smoothstep(0., .5, .5 - abs(vUV.y - .5));
+    float fade = pow(max(1. - vUV.x, 0.), 1.7) * smoothstep(0., .5, .5 - abs(vUV.y - .5));
     o = vec4(vec3(1., .9, .72) * fade * .34, fade * .08);
     return;
   }

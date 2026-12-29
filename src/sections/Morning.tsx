@@ -36,12 +36,14 @@ export default function Morning() {
           <p>That’s the job. If you’d like more mornings like this one, I’m open to senior DevOps, platform and SRE roles, remote or with relocation.</p>
           <div className="actions">
             <a className="btn btn-big" href={mailto}>Email me about a role</a>
-            <button className="link" onClick={copy} aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Couldn’t copy. Select it instead" : `Copy ${profile.email}`}</button>
+            {state === "failed"
+              ? <p role="status">Couldn’t copy. It’s <b className="email">{profile.email}</b></p>
+              : <button className="link" onClick={copy} aria-live="polite">{state === "copied" ? "Copied" : `Copy ${profile.email}`}</button>}
           </div>
           <Lagos />
         </div>
         <footer className="foot">
-          <span suppressHydrationWarning>{profile.name}, {new Date().getFullYear()}</span>
+          <span>{profile.name}</span>
           <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
           <a href={profile.resumePdf} download>Résumé (PDF)</a>
           <a href="/resume.html">Résumé (web)</a>

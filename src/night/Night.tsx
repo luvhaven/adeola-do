@@ -29,6 +29,9 @@ export default function Night() {
     let scene: Renderer | null = null;
     let scale = 1;
     let slow = 0;
+    let prev = 1;
+    let best = 1;
+    let era = 0;
     let lastDraw = 0;
     let signature = "";
     let torch = 0;
@@ -40,25 +43,27 @@ export default function Night() {
 
     const boot = async () => {
       if (gone) return;
+      const mine = ++era;
+      const stale = () => gone || era !== mine;
       gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
       if (!gl) { flat = true; return; }
       try {
         const next = new Renderer(gl);
-        await next.ready();
-        if (gone || gl.isContextLost()) return;
+        await next.ready(stale);
+        if (stale()) return;
         scene = next;
         signature = "";
         root.dataset.scene = "";
         document.fonts.load('45px "Danfo"').then(() => { scene?.repaintBus(); signature = ""; }, () => {});
       } catch (e) {
-        // The CSS sky behind the canvas carries on without it.
+        if (stale()) return;
+        // The canvas stays hidden, and the CSS sky behind it carries on alone.
         console.warn("Night scene unavailable:", e);
         scene = null;
-        flat = true;
       }
     };
 
-    const lost = (e: Event) => { e.preventDefault(); scene = null; delete canvas.dataset.on; delete root.dataset.scene; };
+    const lost = (e: Event) => { e.preventDefault(); era++; scene = null; delete canvas.dataset.on; delete root.dataset.scene; };
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", boot);
     // Let the headline and portrait paint before the city is built.
@@ -66,6 +71,9 @@ export default function Night() {
     root.dataset.live = "";
 
     const off = onFrame(({ n, colors, y, vw, vh, t, dt, daylight, progress, top }) => {
+      // The display's own pace, which may be capped at 30 a second to save power.
+      best = Math.min(best, Math.max(dt, prev));
+      prev = dt;
       const tone = daylight ? "day" : "night";
       if (root.dataset.sky !== tone) root.dataset.sky = tone;
       if (covered()) return;
@@ -127,7 +135,7 @@ export default function Night() {
       const moved = now !== signature;
       if (!moved && (still || t - lastDraw < 1 / 31)) return;
       if (moved && signature) {
-        slow = dt > 0.028 ? slow + 1 : Math.max(0, slow - 0.5);
+        slow = dt > Math.max(0.028, best * 1.5) ? slow + 1 : Math.max(0, slow - 0.5);
         if (slow > 20 && scale > 0.5) { scale *= 0.82; slow = 0; }
       }
       signature = now;

@@ -144,11 +144,12 @@ export class Renderer {
   }
 
   /** Drivers compile on their own threads; asking for the result too early would stall the page. */
-  async ready() {
+  async ready(stale: () => boolean) {
     const gl = this.gl;
     const ext = gl.getExtension("KHR_parallel_shader_compile");
     const all = Object.values(this.progs);
-    while (ext && !gl.isContextLost() && !all.every(({ p }) => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR))) await new Promise((r) => setTimeout(r, 24));
+    while (ext && !stale() && !gl.isContextLost() && !all.every(({ p }) => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR))) await new Promise((r) => setTimeout(r, 24));
+    if (stale()) return;
     for (const { p, u } of all) {
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getAttachedShaders(p)?.map((s) => gl.getShaderInfoLog(s)).join("\n") || gl.getProgramInfoLog(p) || "link");
       const count = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) as number;

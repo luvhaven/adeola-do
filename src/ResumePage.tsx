@@ -20,7 +20,7 @@ const css = `
   .edu { display: flex; justify-content: space-between; font-weight: 600; }
   .bar { position: fixed; top: 12px; right: 12px; }
   .bar button { font: inherit; background: #0a282c; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
-  @media (max-width: 720px) { .page { margin: 0; padding: 64px 18px 40px; } .rh, .edu { flex-direction: column; gap: 0; } }
+  @media screen and (max-width: 720px) { .page { margin: 0; padding: 64px 18px 40px; } .rh, .edu { flex-direction: column; gap: 0; } }
   @media print { body { background: #fff; } .page { margin: 0; padding: 0; box-shadow: none; max-width: none; } .bar { display: none; } }
 `;
 

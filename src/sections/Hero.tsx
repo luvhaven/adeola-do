@@ -30,6 +30,8 @@ export default function Hero() {
 
   useNight(({ progress, vw, vh }) => {
     const p = progress("top");
+    // Faded out means gone: nothing invisible should take a click or the focus.
+    stage.current?.toggleAttribute("data-past", p >= 0.3);
     if (p > 1.6 || !stage.current) return;
     const s = stage.current.style;
     s.setProperty("--dusk", smooth(clamp((p - 0.16) / 0.36)).toFixed(3));

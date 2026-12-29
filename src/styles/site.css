@@ -60,11 +60,19 @@ body::before {
     radial-gradient(circle 36vh at 50% 44%, #ff3f1f 99.6%, transparent) 0 0 / 100% 100%,
     linear-gradient(#86b7d6, #b4cfe0 20%, #ebd3d4 40%, #ffbba6 60%, #ff9c80 80%);
 }
+@media (max-aspect-ratio: 4/5) {
+  body::before {
+    background:
+      linear-gradient(transparent 76%, #a9a5b6 76%, #8fa6c2),
+      radial-gradient(circle 22.5vh at 50% 45%, #ff3f1f 99.6%, transparent),
+      linear-gradient(#86b7d6, #b4cfe0 19%, #ebd3d4 38%, #ffbba6 57%, #ff9c80 76%);
+  }
+}
 html[data-sky="night"] body::before { background: var(--deep); }
 .night { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 0.7s; }
 .night[data-on] { opacity: 1; }
 /* Until the scene is running (or if scripts never do), the night sections bring their own dark. */
-html:not([data-live]) :is(.city, .release, .drill) { background: var(--deep); }
+html:not([data-live]) :is(.city, .release, .drill) { background: var(--deep); color: var(--moon); }
 html:not([data-live]) .morning { background: var(--mint); }
 .wrap { padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
 .skip { position: fixed; left: 12px; top: -80px; z-index: 50; background: var(--ink); color: var(--moon); padding: 12px 18px; border-radius: 8px; }
@@ -156,6 +164,7 @@ html[data-live] .lines:not([data-seen]) i { translate: 0 112%; }
 /* --col is the room between the gutter and the sleeve, so the words never run onto the dress. */
 .hero-intro { position: absolute; z-index: 3; left: var(--gutter); bottom: clamp(22px, 4.4svh, 44px); width: min(25rem, var(--col)); opacity: calc(1 - var(--intro)); translate: 0 calc(var(--intro) * 40px); }
 .hero-intro .actions { margin-top: 1.2em; }
+.hero-stage[data-past] .hero-intro .actions { visibility: hidden; }
 .hero-facts { position: absolute; z-index: 3; right: var(--gutter); bottom: clamp(22px, 4.4svh, 44px); width: min(17rem, 21cqi); display: grid; gap: 14px; opacity: calc(1 - var(--intro)); translate: 0 calc(var(--intro) * 40px); }
 .hero-facts dt { font-weight: 800; }
 .hero-facts dd { line-height: 1.35; }
@@ -287,6 +296,7 @@ html[data-scene] :is(.road, .bus) { display: none; }
 .fit-out:empty { display: none; }
 .fit-score { font-size: 1.3em; line-height: 1.25; }
 .fit-score b { color: var(--danfo); font-weight: 850; font-stretch: 75%; font-size: 2.3em; display: block; line-height: 1; letter-spacing: -0.02em; }
+.fit-aside { font-size: 1rem; color: #b7cbd1; }
 .fit-out ul { display: grid; gap: 0.4em; font-size: 1rem; }
 .tower { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-right: clamp(20px, 3cqi, 52px); }
 /* The side of the building, turned away from the light. */
@@ -313,6 +323,7 @@ html[data-scene] :is(.road, .bus) { display: none; }
 .morning .display span { display: block; }
 .morning-ask { margin-top: clamp(20px, 3.6svh, 40px); max-width: 35em; }
 .morning-ask .actions { margin-top: 1.3em; }
+.email { font-weight: 700; user-select: all; overflow-wrap: anywhere; }
 .lagos { margin-top: 1.2em; }
 .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 1rem; font-weight: 650; }
 .foot span { margin-right: auto; }
@@ -458,6 +469,10 @@ html[data-scene] :is(.road, .bus) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .shift::details-content { transition: none; }
+}
+/* The route laid out as a plain grid, for less motion or no scripts to drive it. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .release { height: auto; }
   .release-stage { position: static; height: auto; overflow: visible; padding-bottom: 60px; }
   .route { position: static; display: block; width: auto; padding-right: 0; }
@@ -471,4 +486,10 @@ html[data-scene] :is(.road, .bus) { display: none; }
   /* The 3D bus waits under the last row of signs. */
   html[data-scene] .release-stage { padding-bottom: 46svh; }
   .bus { margin-left: var(--gutter); }
+}
+
+/* ---------- Paper ---------- */
+@media print {
+  .lines i, .papers li { opacity: 1 !important; translate: none !important; transition: none !important; }
+  .shift-track i { transform: none !important; transition: none !important; }
 }
